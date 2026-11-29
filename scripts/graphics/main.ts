@@ -105,8 +105,15 @@ export function init() {
     window.requestAnimationFrame(() => animate());
 }
 
-export function setCanvasSize(pageWidth: number, pageHeight: number, viewportSm: boolean, isInitial: boolean) {
-    const BREAKPOINT_HIT = viewportSm !== isViewportSmall;
+export function setCanvasSize(
+    pageWidth: number, pageHeight: number,
+    canvasWidth: number, canvasHeight: number,
+    viewportSm: boolean,
+    isInitial: boolean
+) {
+    const
+        BREAKPOINT_HIT = viewportSm !== isViewportSmall,
+        CANVAS_OFFSET_X = (canvasWidth - pageWidth) * 0.5;
 
     if (BREAKPOINT_HIT || isInitial) {
         isViewportSmall = viewportSm;
@@ -124,12 +131,12 @@ export function setCanvasSize(pageWidth: number, pageHeight: number, viewportSm:
         LABELS.forEach(l => l.preRender(viewportSm));
     }
 
-    CAN_SKY.setSize(pageWidth, pageHeight * SKY_HEIGHT_RATIO);
+    CAN_SKY.setSize(canvasWidth, canvasHeight * SKY_HEIGHT_RATIO);
     renderSky(CAN_SKY);
-    CAN_SEA.setSize(pageWidth, pageHeight);
+    CAN_SEA.setSize(canvasWidth, canvasHeight);
 
-    LABELS.forEach(l => l.setPosition(pageWidth, pageHeight, viewportSm));
-    resizeTerrain(pageWidth, pageHeight, viewportSm, BREAKPOINT_HIT || isInitial);
+    LABELS.forEach(l => l.setPosition(pageWidth, pageHeight, CANVAS_OFFSET_X, viewportSm));
+    resizeTerrain(pageWidth, pageHeight, CANVAS_OFFSET_X, viewportSm, BREAKPOINT_HIT || isInitial);
 }
 
 export function renderFrame() {

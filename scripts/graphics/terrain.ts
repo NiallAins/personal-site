@@ -27,8 +27,8 @@ import {
     labelIsoZ as LABEL_ISO_Z,
     labelDepressZ as LABEL_DEPRESS_Z
 } from "./main";
-// import { Boat } from "./Boat";
-import { _DEBUG_mockBoat as Boat } from "../_debug";
+import { Boat } from "./Boat";
+// import { _DEBUG_mockBoat as Boat } from "../_debug";
 import { _DEBUG_renderBaseIso } from "../_debug";
 
 
@@ -91,7 +91,7 @@ export function init() {
     });
 }
 
-export function resize(width: number, height: number, viewportSm: boolean, rePreRender: boolean) {
+export function resize(width: number, height: number, canvasOffsetX: number, viewportSm: boolean, rePreRender: boolean) {
     // Set variables to mobile or desktop sizes
     showLetterBack = !viewportSm;
     overshootMinSea = (viewportSm ? OVERSHOOT_MIN_SEA_ISO_VS : OVERSHOOT_MIN_SEA_ISO_VL) * ISO_SCALE;
@@ -114,6 +114,7 @@ export function resize(width: number, height: number, viewportSm: boolean, rePre
 
     SECTION_TERRAIN.forEach((t, ti) => {
         t.x =
+            canvasOffsetX +
             (width * 0.5) +
             (TERRAIN_WIDTH * (
                 viewportSm
@@ -133,9 +134,11 @@ export function resize(width: number, height: number, viewportSm: boolean, rePre
         Cublet.CUBLETS
             .filter(c => c.sectionI === ti)
             .forEach(c => {
-                c.x = viewportSm
-                    ? c.RAND_X * TERRAIN_WIDTH
-                    : t.x + ((c.RAND_X - 0.5) * TERRAIN_WIDTH * 0.25);
+                c.x = canvasOffsetX + (
+                    viewportSm
+                        ? c.RAND_X * TERRAIN_WIDTH
+                        : t.x + ((c.RAND_X - 0.5) * TERRAIN_WIDTH * 0.25)
+                );
                 c.y = t.y + ((TERRAIN_WIDTH * 0.07) + ((c.RAND_Y - 0.5) * TERRAIN_WIDTH * (viewportSm ? 0.3 : 0.15)));
                 [c.isoX, c.isoY] = ptFromScreen(
                     c.x,

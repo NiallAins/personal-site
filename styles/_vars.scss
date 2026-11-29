@@ -72,6 +72,7 @@ $w-img-sm:               200px;
 $w-img-md:               400px;
 
 $var-page-height:        $util-var-page-height;
+$var-vp-height:          '--vp-height';
 $var-label-scale:        '--label-scale';
 
 
@@ -162,6 +163,7 @@ $dur-main-close-delay:     $dur-topic-button-up + $dur-topic-cublet-up;
 // Dynamic classes
 //
 
+$cl-page-vp-sm-landscape:   "page--vp-sm-landscape";
 $cl-boat-active:            "canvas__boat--active";
 $cl-page-post-fouc:         "page--post-fouc";
 $cl-page-inactive:          "page--inactive";

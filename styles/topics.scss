@@ -65,7 +65,7 @@
 
     @include viewport(mobile) {
         // Account for viewport height changes due to mobile browser sliding nav bar
-        margin-top: calc(100dvh - var(#{ $var-page-height }));
+        margin-top: calc(100dvh - var(#{ $var-vp-height }));
         align-items: center;
 
         &__section {

@@ -23,6 +23,10 @@ $breakpoints: (
     @if ($from == 'mobile') {
         $from: 0;
         $to: $bp-mobile;
+
+        body.#{ $cl-page-vp-sm-landscape } & {
+            @content;
+        }
     } @else if ($from == 'desktop') {
         $from: $bp-mobile;
         $to: null;

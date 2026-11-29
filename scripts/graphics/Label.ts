@@ -98,7 +98,7 @@ export class Label {
         this.EL.innerText = this.EL.innerText.replace(this.BREAK_CHAR, this.BREAK_CHAR + ' ');
     }
 
-    public setPosition(pageWidth: number, pageHeight: number, viewportSm: boolean) {
+    public setPosition(pageWidth: number, pageHeight: number, canvasOffsetX: number, viewportSm: boolean) {
         const
             LETTER_WIDTH = viewportSm ? LABEL_LETTER_WIDTH_SM : LABEL_LETTER_WIDTH,
             LETTER_HEIGHT = viewportSm ? LABEL_LETTER_HEIGHT_SM : LABEL_LETTER_HEIGHT,
@@ -126,6 +126,7 @@ export class Label {
                 ? -0.5
                 : 0.5,
             SECTION_OFFSET_X =
+                canvasOffsetX +
                 (pageWidth * (viewportSm && this.LETTERS.length < 12 ? 0.6 : 0.5)) +
                 (SECTION_WIDTH * ALIGN_X) -
                 (LETTER_WIDTH * 0.5),

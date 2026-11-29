@@ -381,7 +381,7 @@ $cv-bp-sm: '(max-width: 40rem)';
 
 @media print {
     @page {
-        size: A4;
+        size: A4 !important;
         margin: 0cm !important;
     }
 
@@ -392,8 +392,8 @@ $cv-bp-sm: '(max-width: 40rem)';
         print-color-adjust: exact !important;
 
         &, body {
-            width: 210mm;
-            height: 297mm;
+            width: 210mm !important;
+            height: 297mm !important;
         }
 
         #page_main {
