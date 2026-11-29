@@ -17,6 +17,9 @@ $cv-c-bg: #21232d;
 
 $cv-max: 65rem;
 
+$cv-bp-md: 'screen and (max-width: 60rem)';
+$cv-bp-sm: '(max-width: 40rem)';
+
 .experience {
     padding-bottom: 4rem;
 
@@ -73,23 +76,103 @@ $cv-max: 65rem;
         text-decoration: underline;
     }
 
-    &__top-column-layout {
-        display: grid;
-        grid-template-columns: 10fr 4fr;
-        align-items: start;
 
-        &-profile {
-            position: relative;
-            top: -0.5rem;
-            right: -0.5rem;
-            aspect-ratio: 1;
-            border-radius: 10%;
-            border-bottom-right-radius: 50%;
-            background: url(assets/profile.jpg);
-            background-size: 131%;
-            background-position: 55% 58%;
-            filter: contrast(0.95) brightness(1.125);
-            scale: -1 1;
+    //
+    // Grid layout
+    //
+
+    display: grid;
+    grid-template-columns: auto max(28%, 14rem);
+    align-items: start;
+
+    &__section {
+        grid-column-start: 1;
+        grid-column-end: 3;
+    }
+
+    &__profile,
+    &__header {
+        grid-row: 1;
+    }
+
+    &__profile {
+        top: -0.5rem;
+        grid-column-start: 2;
+        grid-row: span 2;
+    }
+
+    &__header,
+    &__section--eductaion {
+        grid-column-end: 2;
+    }
+    
+    &__section--eductaion {
+        margin-top: auto;
+    }
+
+    @media #{ $cv-bp-md } {
+        padding-top: 2.5rem;
+
+        &__profile {
+            top: 0; 
+            grid-row: 1;
+        }
+
+        &__header {
+            align-self: center;
+        }
+
+        &__section--eductaion {
+            grid-column-end: 3;
+        }
+    }
+
+    @media #{ $cv-bp-sm } {
+        &__header,
+        &__profile {
+            grid-column-start: 1;
+            grid-column-end: 3;
+        }
+        
+        &__profile { 
+            justify-self: center;
+            grid-row: 1;
+            width: 12rem;
+            height: 12rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        &__header {
+            justify-items: center;
+            grid-row: 2;
+            text-align: center;
+
+            &-links {
+                justify-content: center;
+            }
+        }
+    }
+
+
+
+    //
+    // Sections
+    //
+
+    &__profile {
+        position: relative;
+        right: -0.5rem;
+        aspect-ratio: 1;
+        border-radius: 5%;
+        border-bottom-left-radius: 50%;
+        background: url(assets/profile.jpg);
+        background-size: 135%;
+        background-position: 45% 52%;
+
+        @media #{ $cv-bp-md } {
+            border-radius: 50%;
+            background-size: 120%;
+            background-position: center;
         }
     }
 
@@ -118,12 +201,11 @@ $cv-max: 65rem;
             display: flex;
             flex-wrap: wrap;
             gap: 0.875rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1rem;
 
             &-link {
                 position: relative;
                 padding-left: 1rem;
-
                 font-weight: 300;
 
                 &-icon {
@@ -208,9 +290,12 @@ $cv-max: 65rem;
 
             th {
                 text-align: right;
-                white-space: nowrap;
                 font-weight: bold;
                 font-family: $cv-f-secondary;
+                
+                @include viewport(sm) {
+                    white-space: nowrap;
+                }
             }
             
             th, td {
@@ -227,19 +312,21 @@ $cv-max: 65rem;
                     margin-right: 0.75rem;
                 }
 
-                & > :nth-child(1),
-                & > :nth-child(2) {
-                    width: 4rem;
-                }
-                & > :nth-child(3) {
-                    width: 3rem;
-                }
-                & > :nth-child(4) {
-                    width: 2rem;
-                }
-                & > :nth-child(5),
-                & > :nth-child(6) {
-                    width: 2.5rem;
+                @include viewport(sm) {
+                    & > :nth-child(1),
+                    & > :nth-child(2) {
+                        width: 4rem;
+                    }
+                    & > :nth-child(3) {
+                        width: 3rem;
+                    }
+                    & > :nth-child(4) {
+                        width: 2rem;
+                    }
+                    & > :nth-child(5),
+                    & > :nth-child(6) {
+                        width: 2.5rem;
+                    }
                 }
             }
             
@@ -287,6 +374,11 @@ $cv-max: 65rem;
     }
 }
 
+
+//
+// CV Print styles
+//
+
 @media print {
     @page {
         size: A4;
@@ -298,6 +390,11 @@ $cv-max: 65rem;
         height: 100%;
         background: $cv-c-bg;
         print-color-adjust: exact !important;
+
+        &, body {
+            width: 210mm;
+            height: 297mm;
+        }
 
         #page_main {
             height: auto;
@@ -323,8 +420,8 @@ $cv-max: 65rem;
         }
 
         .cv {
-            zoom: 1.125;
             margin: 0 auto;
+            zoom: 1.125;
         }
 
         .experience {
