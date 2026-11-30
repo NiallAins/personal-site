@@ -82,6 +82,7 @@ async function buildTemplates() {
     const APPBAR_STANDALONE_JS = interpolate(
         appbarJs,
         {
+            isStandalone: true,
             appbarCss: sanitise(appbarCss),
             isProd: IS_PROD,
             umamiId: UMAMI_ID,
