@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { log, toKebabCase } from './util.js';
-import { BASE_PROD, BASE_DEV, BASE_MAIL, UMAMI_ID, UMAMI_TESTUSER } from './build-vars.js';
+import { BASE_PROD, BASE_DEV, BASE_MAIL, UMAMI_ID, UMAMI_TESTUSER, UMAMI_SRC } from './build-vars.js';
 
 const
     IS_PROD               = process.argv[2] === 'prod',
@@ -14,7 +14,6 @@ const
     PATH_FROM_INDEX       = 'templates/index.html',
     PATH_TO_INDEX         = PATH_DIST + '/index.html',
     PATH_FROM_APPBAR_HTML = 'templates/appbar.html',
-    PATH_FROM_APPBAR_CSS  = 'dist/appbar-style.css',
     PATH_FROM_APPBAR_JS   = 'dist/appbar-script.js',
     PATH_TO_APPBAR_PAGE   = PATH_DIST + '/{{ titleKebab }}/index.html',
     PATH_TO_APPBAR_SCRIPT = PATH_DIST + '/{{ titleKebab }}/script.js';
@@ -28,7 +27,6 @@ async function buildTemplates() {
         cvHtml     = await readFile(PATH_FROM_CV,          'utf8', (_, data) => data),
         indexHtml  = await readFile(PATH_FROM_INDEX,       'utf8', (_, data) => data),
         appbarHtml = await readFile(PATH_FROM_APPBAR_HTML, 'utf8', (_, data) => data),
-        appbarCss  = await readFile(PATH_FROM_APPBAR_CSS,  'utf8', (_, data) => data),
         appbarJs   = await readFile(PATH_FROM_APPBAR_JS,   'utf8', (_, data) => data);
 
     // Assemble html partials
@@ -37,13 +35,12 @@ async function buildTemplates() {
 
     // Define template variables
     const TEMPLATE_VARS = {
-        title: '',
-        desc: '',
         base: BASE_URL,
         isProd: IS_PROD,
-        email: BASE_MAIL,
+        umamiSrc: UMAMI_SRC,
         umamiId: UMAMI_ID,
         umamiTestUser: UMAMI_TESTUSER,
+        email: BASE_MAIL,
         emailDisplay:  BASE_MAIL
             .replace('niall', 'niall&ZeroWidthSpace;')
             .replace('@', '&ZeroWidthSpace;@')
@@ -52,12 +49,12 @@ async function buildTemplates() {
     // Index page
     writeFile(
         PATH_TO_INDEX,
-        interpolate(indexHtml, TEMPLATE_VARS),
+        interpolate(indexHtml, TEMPLATE_VARS, true),
         'utf8',
         () => {}
     );
 
-    // Extract project data JSON from ts file
+    // Extract project data JSON from TS file
     const
         PROJECTS_TS = await readFile(PATH_FROM_PROJS, 'utf8', (_, data) => data),
         PROJECTS_JSON = JSON.parse(
@@ -82,12 +79,15 @@ async function buildTemplates() {
     const APPBAR_STANDALONE_JS = interpolate(
         appbarJs,
         {
-            isStandalone: true,
-            appbarCss: sanitise(appbarCss),
-            isProd: IS_PROD,
-            umamiId: UMAMI_ID,
-            umamiTestUser: UMAMI_TESTUSER
+            ...TEMPLATE_VARS,
+            isStandalone: true
         }
+    );
+    writeFile(
+        PATH_FROM_APPBAR_JS,
+        interpolate(appbarJs, {}, true),
+        'utf8',
+        () => {}
     );
     PROJECTS_JSON
         .map(topic => topic.projects)
@@ -139,12 +139,13 @@ async function buildTemplates() {
                                 {
                                     title: p.title,
                                     titleKebab: TITLE_KEBAB,
-                                    appbarHtml: sanitise(
-                                        PROJECT_APPBAR_HTML.match(/<header[\s\S]*<\/header>/m)[0]
-                                    )
+                                    appbarHtml: PROJECT_APPBAR_HTML
+                                        .match(/<header[\s\S]*<\/header>/m)[0]
+                                        .replace(/"/g, '\\"')
+                                        .replace(/[\n\r]/g, '\\n')
                                 }
                             )
-                            : interpolate(PROJECT_APPBAR_HTML, {}, true),
+                            : PROJECT_APPBAR_HTML,
                         'utf8',
                         () => {}
                     )
@@ -175,12 +176,6 @@ function interpolate(html, vars, removeUndefined = false) {
             }
         }
     );
-}
-
-function sanitise(text) {
-    return text
-        .replace(/"/g, '\\"')
-        .replace(/[\n\r]/g, '\\n');
 }
 
 buildTemplates();

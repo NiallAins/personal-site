@@ -16,7 +16,8 @@ import {
     HEIGHT_MAIN_SECTION_GAP_VL,
     HEIGHT_MAIN_SECTION_GAP_VS,
     WIDTH_BLOCK_LABEL_PAD,
-    VAR_LABEL_SCALE
+    VAR_LABEL_SCALE,
+    URL_QUERY_HAS_BACK
 } from "./consts";
 import { PROJECT_DATA } from "../data/projects";
 import { renderFrame, toggleSectionOpen as toggleGraphicsSectionOpen } from "./graphics/main";
@@ -261,7 +262,7 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
                 EL_PROJECT_LINK_LIVE.classList.remove(CLASS_PROJECT_LINK_MISSING);
                 EL_PROJECT_LINK_LIVE.dataset['color'] = String(iconColor0);
                 if (PROJECT.externalLink) {
-                    EL_PROJECT_LINK_LIVE.href = EL_PROJECT_IMAGE.href = PROJECT.linkLive;
+                    EL_PROJECT_LINK_LIVE.href = EL_PROJECT_IMAGE.href = PROJECT.linkLive + '?' + URL_QUERY_HAS_BACK;
                 } else {
                     EL_PROJECT_LINK_LIVE.href = EL_PROJECT_IMAGE.href = './' + TITLE_KEBAB;
                 }

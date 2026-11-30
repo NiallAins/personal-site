@@ -28,7 +28,8 @@ export const ROUTES: { [key in ePages]?: string } = {
 //
 
 export const
-    WINDOW_RESIZE_DEBOUNCE: number = 200;
+    WINDOW_RESIZE_DEBOUNCE = 200,
+    URL_QUERY_HAS_BACK = 'hasback';
 
 
 //
