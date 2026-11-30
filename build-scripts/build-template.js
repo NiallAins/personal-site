@@ -159,10 +159,10 @@ function interpolate(html, vars) {
         .map(([ key, value ]) => `let ${ key }=${ JSON.stringify(value) };`)
         .join('');
     return html.replace(
-        /{{(.*?)}}/g,
+        /{{([\s\S]*?)}}/mg,
         (m, g1) => {
             try {
-                return eval(DECLARATIONS + g1);
+                return eval(DECLARATIONS + g1) ?? '';
             } catch (e) {
                 return m;
             }

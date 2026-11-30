@@ -15,17 +15,8 @@ declare const umami: {
 
 
 //
-// External pages
+// Track external pages
 //
-
-export function trackProjectExternalPage(title: string) {
-    const TITLE_KEBAB = toKebabCase(title);
-    umami.track((props: object) => ({
-        ...props,
-        title: title + ' | External Project',
-        url: '/' + TITLE_KEBAB
-    }));
-}
 
 export function trackProjectCodePage(title: string) {
     const TITLE_KEBAB = toKebabCase(title);
@@ -38,7 +29,7 @@ export function trackProjectCodePage(title: string) {
 
 
 //
-// Boat
+// Track boat
 //
 
 const BOAT_TRACKER: tBoatAttempt = {

@@ -23,7 +23,7 @@ import { renderFrame, toggleSectionOpen as toggleGraphicsSectionOpen } from "./g
 import { html, toKebabCase } from "./util";
 import { DATA_BG } from "../data/images";
 import { ePageTag, ePages } from "./types";
-import { trackProjectCodePage, trackProjectExternalPage } from "./analytics";
+import { trackProjectCodePage } from "./analytics";
 
 const
     PAGE_ELS: { [key in ePages]: HTMLElement } = {
@@ -262,7 +262,6 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
                 EL_PROJECT_LINK_LIVE.dataset['color'] = String(iconColor0);
                 if (PROJECT.externalLink) {
                     EL_PROJECT_LINK_LIVE.href = EL_PROJECT_IMAGE.href = PROJECT.linkLive;
-                    EL_PROJECT_LINK_LIVE.onclick = trackProjectExternalPage.bind(null, PROJECT.title);
                 } else {
                     EL_PROJECT_LINK_LIVE.href = EL_PROJECT_IMAGE.href = './' + TITLE_KEBAB;
                 }
