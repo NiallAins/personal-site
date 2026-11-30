@@ -11,8 +11,7 @@ import {
 // {{ values }} are interpolated in build
 //
 
-declare let umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any };
-
+declare const window: Window & { umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any } };
 let isStandalone = '{{ isStandalone }}';
 if (isStandalone) {
     const APPBAR_STYLE = document.createElement('link');
@@ -35,7 +34,7 @@ if (isStandalone) {
         APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}-tester`);
     };
     APPBAR_ANALYTICS.setAttribute('data-before-send', 'umamiBeforeSend');
-    umamiBeforeSend = (_, payload) => ({
+    window.umamiBeforeSend = (_, payload) => ({
         ...payload,
         title: '{{ title }}',
         url: '/{{ titleKebab }}'
