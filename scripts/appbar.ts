@@ -30,10 +30,17 @@ window.insertAppbar = (appbarCss: string, appbarHtml: string) => {
     if (localStorage.getItem('{{ umamiTestUser }}') === 'true') {
         APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}-tester`);
     };
+    APPBAR_ANALYTICS.setAttribute('data-before-send', 'umamiBeforeSend');
+    window.umamiBeforeSend = (_: any, payload: { [key: string]: any }) => {
+        return {
+            ...payload,
+            title: '{{ title }}',
+            url: '/{{ titleKebab }}'
+        }
+    };
     document.head.appendChild(APPBAR_ANALYTICS);
 }
 window[`{{ isStandalone ? 'insertAppbar' : '' }}`]?.('{{ appbarCss }}', '{{ appbarHtml }}');
-
 
 //
 // Set back link
