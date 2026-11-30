@@ -11,9 +11,12 @@ import {
 // {{ values }} are interpolated in build
 //
 
-declare const window: Window & { umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any } };
-let isStandalone = '{{ isStandalone }}';
-if (isStandalone) {
+declare const window: Window & {
+    umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any }
+    appbarStandalone: string
+};
+window.appbarStandalone = '{{ isStandalone }}';
+if (window.appbarStandalone) {
     const APPBAR_STYLE = document.createElement('link');
     APPBAR_STYLE.setAttribute('rel', 'stylesheet');
     APPBAR_STYLE.setAttribute('href', '{{ base }}appbar-style.css');
