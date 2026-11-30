@@ -82,11 +82,10 @@ async function buildTemplates() {
     const APPBAR_STANDALONE_JS = interpolate(
         appbarJs,
         {
-            isStandalone: true,
-            appbarCss: appbarCss.replace(/"/g, '\\"').replace(/\n/g, '\\n'),
+            appbarCss: sanitise(appbarCss),
             isProd: IS_PROD,
             umamiId: UMAMI_ID,
-            umamiTestUser: UMAMI_TESTUSER,
+            umamiTestUser: UMAMI_TESTUSER
         }
     );
     PROJECTS_JSON
@@ -137,10 +136,9 @@ async function buildTemplates() {
                             ? interpolate(
                                 APPBAR_STANDALONE_JS,
                                 {
-                                    appbarHtml: PROJECT_APPBAR_HTML
-                                        .match(/<header[\s\S]*<\/header>/m)[0]
-                                        .replace(/"/g, '\\"')
-                                        .replace(/[\n\r]/g, '\\n')
+                                    appbarHtml: sanitise(
+                                        PROJECT_APPBAR_HTML.match(/<header[\s\S]*<\/header>/m)[0]
+                                    )
                                 }
                             )
                             : PROJECT_APPBAR_HTML,
@@ -174,6 +172,12 @@ function interpolate(html, vars) {
             }
         }
     );
+}
+
+function sanitise(text) {
+    return text
+        .replace(/"/g, '\\"')
+        .replace(/[\n\r]/g, '\\n');
 }
 
 buildTemplates();

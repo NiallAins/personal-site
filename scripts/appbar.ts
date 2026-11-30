@@ -10,14 +10,14 @@ import {
 // {{ values }} are interpolated in build
 //
 
-let isStandalone = '{{ isStandalone }}';
-if (isStandalone === 'true') {
+declare const window: Window & { [key: string]: Function };
+window.insertAppbar = (appbarCss: string, appbarHtml: string) => {
     const APPBAR_STYLE = document.createElement('style');
-    APPBAR_STYLE.innerHTML = `{{ appbarCss }}`;
+    APPBAR_STYLE.innerHTML = appbarCss;
     document.head.appendChild(APPBAR_STYLE);
 
     const APPBAR_TEMPLATE = document.createElement('div');
-    APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`
+    APPBAR_TEMPLATE.innerHTML = appbarHtml;
     document.body.prepend(APPBAR_TEMPLATE);
 
     const APPBAR_ANALYTICS = document.createElement('script');
@@ -32,6 +32,8 @@ if (isStandalone === 'true') {
     };
     document.head.appendChild(APPBAR_ANALYTICS);
 }
+window[`{{ isStandalone ? 'insertAppbar' : '' }}`]?.('{{ appbarCss }}', '{{ appbarHtml }}');
+
 
 //
 // Set back link
