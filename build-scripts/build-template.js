@@ -138,7 +138,7 @@ async function buildTemplates() {
                                 APPBAR_STANDALONE_JS,
                                 {
                                     title: p.title,
-                                    titleKebab: TEMPLATE_KEBAB,
+                                    titleKebab: TITLE_KEBAB,
                                     appbarHtml: sanitise(
                                         PROJECT_APPBAR_HTML.match(/<header[\s\S]*<\/header>/m)[0]
                                     )
