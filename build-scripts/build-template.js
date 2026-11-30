@@ -144,7 +144,7 @@ async function buildTemplates() {
                                     )
                                 }
                             )
-                            : PROJECT_APPBAR_HTML,
+                            : interpolate(PROJECT_APPBAR_HTML, {}, true),
                         'utf8',
                         () => {}
                     )
@@ -160,7 +160,7 @@ async function buildTemplates() {
     );
 }
 
-function interpolate(html, vars) {
+function interpolate(html, vars, removeUndefined = false) {
     const DECLARATIONS = Object
         .entries(vars)
         .map(([ key, value ]) => `let ${ key }=${ JSON.stringify(value) };`)
@@ -171,7 +171,7 @@ function interpolate(html, vars) {
             try {
                 return eval(DECLARATIONS + g1) ?? '';
             } catch (e) {
-                return m;
+                return removeUndefined ? '' : m;
             }
         }
     );

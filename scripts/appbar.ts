@@ -10,37 +10,39 @@ import {
 // {{ values }} are interpolated in build
 //
 
-declare const window: Window & { [key: string]: Function };
-window.insertAppbar = (appbarCss: string, appbarHtml: string) => {
-    const APPBAR_STYLE = document.createElement('style');
-    APPBAR_STYLE.innerHTML = appbarCss;
-    document.head.appendChild(APPBAR_STYLE);
+declare const window: Window & { [funcs: string]: Function };
+window.insertAppbar = (insert: boolean) => {
+    if (insert) {
+        const APPBAR_STYLE = document.createElement('style');
+        APPBAR_STYLE.innerHTML = `{{ appbarCss }}`;
+        document.head.appendChild(APPBAR_STYLE);
 
-    const APPBAR_TEMPLATE = document.createElement('div');
-    APPBAR_TEMPLATE.innerHTML = appbarHtml;
-    document.body.prepend(APPBAR_TEMPLATE);
+        const APPBAR_TEMPLATE = document.createElement('div');
+        APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
+        document.body.prepend(APPBAR_TEMPLATE);
 
-    const APPBAR_ANALYTICS = document.createElement('script');
-    APPBAR_ANALYTICS.setAttribute('src', 'https://cloud.umami.is/script.js');
-    APPBAR_ANALYTICS.setAttribute('data-website-id', '{{ umamiId }}');
-    APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}`);
-    if (location.href.match(/\\?.*{{ umamiTestUser }}/)) {
-        localStorage.setItem('{{ umamiTestUser }}', 'true');
-    }
-    if (localStorage.getItem('{{ umamiTestUser }}') === 'true') {
-        APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}-tester`);
-    };
-    APPBAR_ANALYTICS.setAttribute('data-before-send', 'umamiBeforeSend');
-    window.umamiBeforeSend = (_: any, payload: { [key: string]: any }) => {
-        return {
-            ...payload,
-            title: '{{ title }}',
-            url: '/{{ titleKebab }}'
+        const APPBAR_ANALYTICS = document.createElement('script');
+        APPBAR_ANALYTICS.setAttribute('src', 'https://cloud.umami.is/script.js');
+        APPBAR_ANALYTICS.setAttribute('data-website-id', '{{ umamiId }}');
+        APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}`);
+        if (location.href.match(/\\?.*{{ umamiTestUser }}/)) {
+            localStorage.setItem('{{ umamiTestUser }}', 'true');
         }
-    };
-    document.head.appendChild(APPBAR_ANALYTICS);
+        if (localStorage.getItem('{{ umamiTestUser }}') === 'true') {
+            APPBAR_ANALYTICS.setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}-tester`);
+        };
+        APPBAR_ANALYTICS.setAttribute('data-before-send', 'umamiBeforeSend');
+        window.umamiBeforeSend = (_: any, payload: { [key: string]: any }) => {
+            return {
+                ...payload,
+                title: '{{ title }}',
+                url: '/{{ titleKebab }}'
+            }
+        };
+        document.head.appendChild(APPBAR_ANALYTICS);
+    }
 }
-window[`{{ isStandalone ? 'insertAppbar' : '' }}`]?.('{{ appbarCss }}', '{{ appbarHtml }}');
+window.insertAppbar(Boolean(`{{ isStandalone ? 'true' : '' }}`));
 
 //
 // Set back link
