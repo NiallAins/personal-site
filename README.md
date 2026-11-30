@@ -29,7 +29,7 @@ This will auto-convert `_vars.scss` to `consts.scss.ts`, build scripts, styles, 
 
 Open `./dist/index.html` in browser to see changes running.\
 VSCode extension "Live Server" can be used to auto-refresh browser on file change.\
-The base URLs for both development and production are set in `./build-scripts/base-url.js`
+The base URLs for both development and production are set in `./build-scripts/build-vars.js`
 
 
 ### Add a project

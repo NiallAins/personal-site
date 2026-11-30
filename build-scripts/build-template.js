@@ -1,18 +1,18 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { log, toKebabCase } from './util.js';
-import { BASE_PROD, BASE_DEV, BASE_MAIL } from './base-urls.js';
+import { BASE_PROD, BASE_DEV, BASE_MAIL, UMAMI_ID, UMAMI_TESTUSER } from './build-vars.js';
 
 const
-    IS_PROD          = process.argv[2] === 'prod',
-    BASE_URL         = IS_PROD ? BASE_PROD : BASE_DEV,
-    BASE_DOMAIN      = BASE_URL.replace(/^.*?\/\//, '').replace(/\/.*/, ''),
-    PATH_DIST        = 'dist',
-    PATH_TO_SITEMAP  = PATH_DIST + '/sitemap.txt',
-    PATH_FROM_PROJS  = 'data/projects.ts',
-    PATH_FROM_HEAD   = 'templates/_head.html',
-    PATH_FROM_CV     = 'templates/_cv.html',
-    PATH_FROM_INDEX  = 'templates/index.html',
-    PATH_TO_INDEX    = PATH_DIST + '/index.html',
+    IS_PROD               = process.argv[2] === 'prod',
+    BASE_URL              = IS_PROD ? BASE_PROD : BASE_DEV,
+    BASE_DOMAIN           = BASE_URL.replace(/^.*?\/\//, '').replace(/\/.*/, ''),
+    PATH_DIST             = 'dist',
+    PATH_TO_SITEMAP       = PATH_DIST + '/sitemap.txt',
+    PATH_FROM_PROJS       = 'data/projects.ts',
+    PATH_FROM_HEAD        = 'templates/_head.html',
+    PATH_FROM_CV          = 'templates/_cv.html',
+    PATH_FROM_INDEX       = 'templates/index.html',
+    PATH_TO_INDEX         = PATH_DIST + '/index.html',
     PATH_FROM_APPBAR_HTML = 'templates/appbar.html',
     PATH_FROM_APPBAR_CSS  = 'dist/appbar-style.css',
     PATH_FROM_APPBAR_JS   = 'dist/appbar-script.js',
@@ -42,6 +42,8 @@ async function buildTemplates() {
         base: BASE_URL,
         isProd: IS_PROD,
         email: BASE_MAIL,
+        umamiId: UMAMI_ID,
+        umamiTestUser: UMAMI_TESTUSER,
         emailDisplay:  BASE_MAIL
             .replace('niall', 'niall&ZeroWidthSpace;')
             .replace('@', '&ZeroWidthSpace;@')
@@ -77,17 +79,16 @@ async function buildTemplates() {
     ];
 
     // Create project pages - or standalone appbar import script for non-iframe hosted projects
-    const APPBAR_STANDALONE_JS = `
-        const APPBAR_STYLE = document.createElement('style');
-        APPBAR_STYLE.innerHTML = \`${ appbarCss }\`;
-        document.head.appendChild(APPBAR_STYLE);
-
-        const APPBAR_TEMPLATE = document.createElement('div');
-        APPBAR_TEMPLATE.innerHTML = \`{{ appbarHtml }}\`;
-        document.body.prepend(APPBAR_TEMPLATE);
-
-        ${ appbarJs }
-    `;
+    const APPBAR_STANDALONE_JS = interpolate(
+        appbarJs,
+        {
+            isStandalone: true,
+            appbarCss: appbarCss.replace(/"/g, '\\"').replace(/\n/g, '\\n'),
+            isProd: IS_PROD,
+            umamiId: UMAMI_ID,
+            umamiTestUser: UMAMI_TESTUSER,
+        }
+    );
     PROJECTS_JSON
         .map(topic => topic.projects)
         .flat()
@@ -114,7 +115,7 @@ async function buildTemplates() {
                     { recursive: true }
                 )
                 .then(() => {
-                    const APPBAR_HTML = interpolate(
+                    const PROJECT_APPBAR_HTML = interpolate(
                         appbarHtml,
                         {
                             ...TEMPLATE_VARS,
@@ -135,9 +136,14 @@ async function buildTemplates() {
                         p.externalLink
                             ? interpolate(
                                 APPBAR_STANDALONE_JS,
-                                { appbarHtml: APPBAR_HTML.match(/<header[\s\S]*<\/header>/m)[0] }
+                                {
+                                    appbarHtml: PROJECT_APPBAR_HTML
+                                        .match(/<header[\s\S]*<\/header>/m)[0]
+                                        .replace(/"/g, '\\"')
+                                        .replace(/[\n\r]/g, '\\n')
+                                }
                             )
-                            : APPBAR_HTML,
+                            : PROJECT_APPBAR_HTML,
                         'utf8',
                         () => {}
                     )

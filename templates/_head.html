@@ -26,18 +26,15 @@
         defer
         id="umamiScript"
         src="https://cloud.umami.is/script.js"
-        data-website-id="8f2f3cc5-be02-4eff-a13a-dcb89cdce7e3"
-        data-tag="{{ isProd ? 'env-prod' : 'env-dev' }}"
+        data-website-id="{{ umamiId }}"
+        data-tag="env-{{ isProd ? 'prod' : 'dev' }}"
     ></script>
     <script>
-        const
-            TESTUSER_KEY = 'testuser',
-            TESTUSER_VALUE = 'true';
-        if (location.href.match(new RegExp(`\\?.*${ TESTUSER_KEY }`))) {
-            localStorage.setItem(TESTUSER_KEY, TESTUSER_VALUE);
+        if (location.href.match(/\?.*{{ umamiTestUser }}/)) {
+            localStorage.setItem('{{ umamiTestUser }}', 'true');
         }
-        if (localStorage.getItem(TESTUSER_KEY) === TESTUSER_VALUE) {
-            document.getElementById('umamiScript').setAttribute('data-distinct-id', TESTUSER_KEY);
+        if (localStorage.getItem('{{ umamiTestUser }}') === 'true') {
+            document.getElementById('umamiScript').setAttribute('data-tag', `env-{{ isProd ? 'prod' : 'dev' }}-tester`);
         };
     </script>
 
