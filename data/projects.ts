@@ -451,6 +451,22 @@ export const PROJECT_DATA: tTopicData[] = [
                 }
             },
             {
+                "title": "The Big Number Namer",
+                "year": 2025,
+                "desc": [
+                    "Have a big number? Need to name it? Oh boy, are you in luck.",
+                    "This app will generate the correct mathematical name for every number from 0&nbsp; (<em>Zero</em>) to 12,345&times; 10<sup>67,890</sup>&nbsp; (<em>one sepnonagintiquinticenti-duovigintimilillion, two hundred and thirty four sexnonagintiquinticenti-duovigintimilillion, five hundred quinnonagintiquinticenti-duovigintimilillion googol</em>)... and beyond."
+                ],
+                "linkLive": "https://niallains.github.io/big-number-namer",
+                "linkCode": "https://github.com/NiallAins/big-number-namer",
+                "tags": [
+                    ePageTag.Javascipt
+                ],
+                "appbar": {
+                    "light": true
+                }
+            },
+            {
                 "title": "Daylight Cycles Animated",
                 "year": 2021,
                 "desc": [
@@ -510,22 +526,6 @@ export const PROJECT_DATA: tTopicData[] = [
                 "tags": [
                     ePageTag.VueJs,
                     ePageTag.Canvas
-                ],
-                "appbar": {
-                    "light": true
-                }
-            },
-            {
-                "title": "The Big Number Namer",
-                "year": 2025,
-                "desc": [
-                    "Have a big number? Need to name it? Oh boy, are you in luck.",
-                    "This app will generate the correct mathematical name for every number from 0&nbsp; (<em>Zero</em>) to 12,345&times; 10<sup>67,890</sup>&nbsp; (<em>one sepnonagintiquinticenti-duovigintimilillion, two hundred and thirty four sexnonagintiquinticenti-duovigintimilillion, five hundred quinnonagintiquinticenti-duovigintimilillion googol</em>)... and beyond."
-                ],
-                "linkLive": "https://niallains.github.io/big-number-namer",
-                "linkCode": "https://github.com/NiallAins/big-number-namer",
-                "tags": [
-                    ePageTag.Javascipt
                 ],
                 "appbar": {
                     "light": true
