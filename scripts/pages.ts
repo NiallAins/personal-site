@@ -44,6 +44,8 @@ export const
 let
     currentOpenPage: ePages | null = null,
     currentOpenTopic: number = -1,
+    prevMainFocusEl: HTMLElement | null = null,
+    prevTopicFocusEl: HTMLElement | null = null,
     transitionDelayTimeout: number = -1,
     transitionDelayToTimeout: number = -1,
     transitionDurationTimeout: number = -1,
@@ -57,7 +59,6 @@ export function isMainOpen() {
 }
 
 export function initPages() {
-
     // Topic pages
     PROJECT_DATA
         .forEach((topic, ti) => {
@@ -68,6 +69,7 @@ export function initPages() {
                         class="topics__section-button"
                         onclick="${ openPage.bind(null, ePages.Topic, ti, -1, false) }"
                         ontouchend="${ e => { (e.target as HTMLElement).dataset.touchstart ? openPage(ePages.Topic, ti, -1, false) : null } }"
+                        aria-label="open project topic region"
                     >
                         ${ topic.title }
                     </button>
@@ -82,6 +84,7 @@ export function initPages() {
                         <button
                             class="block-layout__item"
                             onclick="${ openPage.bind(null, ePages.Project, ti, pi, false) }"
+                            aria-label="open project region"
                         >
                             <div></div>
                             <#div
@@ -98,8 +101,13 @@ export function initPages() {
                 `);
 
             const TOPIC_PAGE = html`
-                <div class="block-layout">
-                    ${ PROJECT_BLOCKS }
+                <div>
+                    <h2 class="sr-only">
+                        Project topic: ${ topic.title }
+                    </h2>
+                    <div class="block-layout">
+                        ${ PROJECT_BLOCKS }
+                    </div>
                 </div>
             `;
 
@@ -120,6 +128,16 @@ export function initPages() {
     // Close buttons
     EL_PAGE_CLOSES.forEach(el => el.onclick = () => openPage(ePages.Main));
     EL_PROJECT_CLOSE.onclick = () => openPage(ePages.Topic, currentOpenTopic);
+
+    // Esc key to close layer
+    window.addEventListener('keydown', e => {
+        if (e.code === 'Escape' && currentOpenPage !== ePages.Main) {
+            openPage(
+                currentOpenPage === ePages.Project ? ePages.Topic : ePages.Main,
+                currentOpenTopic
+            );
+        }
+    });
 }
 
 export function resize(pageHeight: number, viewportSm: boolean) {
@@ -187,7 +205,9 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
             toggleGraphicsSectionOpen(false, currentOpenTopic);
             transitionPage(page);
             setUrl(ROUTES[page]!, isInitial);
-            if (currentOpenTopic !== -1) {
+            if (currentOpenTopic === -1) {
+                window.scrollTo(0, 0);
+            } else {
                 window.scrollTo(
                     0,
                     sectionHeightOffset + (currentOpenTopic * sectionHeight)
@@ -199,6 +219,7 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
 
         case ePages.Experience:
         case ePages.Contact:
+            currentOpenTopic = -1;
             toggleGraphicsSectionOpen(true);
             transitionPage(page);
             setUrl(ROUTES[page]!, isInitial);
@@ -329,6 +350,16 @@ function transitionPage(pageTo: ePages, delay: number = 0, delayTo: number = 0) 
         TO_SUB_PAGE = PAGE_FROM === ePages.Topic && pageTo === ePages.Project,
         FROM_SUB_PAGE = PAGE_FROM === ePages.Project && pageTo === ePages.Topic;
 
+    // Manage focus
+    if (pageTo === ePages.Main) {
+        EL_PAGE_MAIN.removeAttribute('inert');
+    }
+    if (PAGE_FROM === ePages.Main) {
+        prevMainFocusEl = document.activeElement as HTMLElement;
+    } else if (PAGE_FROM === ePages.Topic && pageTo === ePages.Project) {
+        prevTopicFocusEl = document.activeElement as HTMLElement;
+    }
+
     // Initial page load
     if (!EL_FROM) {
         EL_TO.classList.remove(CLASS_PAGE_CLOSING, CLASS_PAGE_INACTIVE);
@@ -344,6 +375,9 @@ function transitionPage(pageTo: ePages, delay: number = 0, delayTo: number = 0) 
 
         EL_TO.classList.remove(CLASS_PAGE_INACTIVE);
         transitionDelayTimeout = setTimeout(() => {
+            if (pageTo !== ePages.Main) {
+                EL_PAGE_MAIN.setAttribute('inert', '');
+            }
             EL_FROM.classList.add(
                 TO_SUB_PAGE
                     ? CLASS_PAGE_SUB_OPENING
@@ -354,6 +388,23 @@ function transitionPage(pageTo: ePages, delay: number = 0, delayTo: number = 0) 
             }, Math.max(delayTo, 100));
             transitionDurationTimeout = setTimeout(() => {
                 EL_FROM.classList.add(CLASS_PAGE_INACTIVE);
+
+                if (
+                    pageTo === ePages.Main &&
+                    prevMainFocusEl
+                ) {
+                    prevMainFocusEl.focus();
+                    prevMainFocusEl = null;
+                } else if (
+                    PAGE_FROM === ePages.Project &&
+                    pageTo === ePages.Topic &&
+                    prevTopicFocusEl
+                ) {
+                    prevTopicFocusEl.focus();
+                    prevTopicFocusEl = null;
+                } else {
+                    document.body.focus();
+                }
             }, DURATION_PAGE_OPEN);
         }, delay);
     }

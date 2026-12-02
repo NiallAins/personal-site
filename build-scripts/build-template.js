@@ -21,18 +21,6 @@ const
 log(`Generating ${ IS_PROD ? 'production ' : ''}templates`);
 
 async function buildTemplates() {
-    // Get template files
-    let
-        headHtml   = await readFile(PATH_FROM_HEAD,        'utf8', (_, data) => data),
-        cvHtml     = await readFile(PATH_FROM_CV,          'utf8', (_, data) => data),
-        indexHtml  = await readFile(PATH_FROM_INDEX,       'utf8', (_, data) => data),
-        appbarHtml = await readFile(PATH_FROM_APPBAR_HTML, 'utf8', (_, data) => data),
-        appbarJs   = await readFile(PATH_FROM_APPBAR_JS,   'utf8', (_, data) => data);
-
-    // Assemble html partials
-    indexHtml = interpolate(indexHtml, { headHtml, cvHtml });
-    appbarHtml = interpolate(appbarHtml, { headHtml });
-
     // Define template variables
     const TEMPLATE_VARS = {
         base: BASE_URL,
@@ -46,10 +34,22 @@ async function buildTemplates() {
             .replace('@', '&ZeroWidthSpace;@')
     };
 
-    // Index page
+    // Get template files
+    let
+        headHtml   = await readFile(PATH_FROM_HEAD,        'utf8', (_, data) => data),
+        cvHtml     = await readFile(PATH_FROM_CV,          'utf8', (_, data) => data),
+        indexHtml  = await readFile(PATH_FROM_INDEX,       'utf8', (_, data) => data),
+        appbarHtml = await readFile(PATH_FROM_APPBAR_HTML, 'utf8', (_, data) => data),
+        appbarJs   = await readFile(PATH_FROM_APPBAR_JS,   'utf8', (_, data) => data);
+
+    // Assemble html partials
+    indexHtml = interpolate(indexHtml, { headHtml, cvHtml }, true);
+    appbarHtml = interpolate(appbarHtml, { headHtml }, true);
+
+    // Create index page
     writeFile(
         PATH_TO_INDEX,
-        interpolate(indexHtml, TEMPLATE_VARS, true),
+        interpolate(indexHtml, TEMPLATE_VARS),
         'utf8',
         () => {}
     );
@@ -75,20 +75,20 @@ async function buildTemplates() {
         ...PROJECTS_JSON.map(topic => BASE_URL + '#' + toKebabCase(topic.title))
     ];
 
-    // Create project pages - or standalone appbar import script for non-iframe hosted projects
-    const APPBAR_STANDALONE_JS = interpolate(
-        appbarJs,
-        {
-            ...TEMPLATE_VARS,
-            isStandalone: true
-        }
-    );
+    // Create standalone appbar script for external projects
+    const APPBAR_STANDALONE_JS =
+        'window.appbarStandalone = true;' +
+        interpolate(appbarJs, TEMPLATE_VARS, true);
+
+    // Remove standalone appbar variables for internal projects
     writeFile(
         PATH_FROM_APPBAR_JS,
-        interpolate(appbarJs, {}, true),
+        interpolate(appbarJs),
         'utf8',
         () => {}
     );
+
+    // Create app pages for each project
     PROJECTS_JSON
         .map(topic => topic.projects)
         .flat()
@@ -124,9 +124,7 @@ async function buildTemplates() {
                             desc: p.desc[0]
                                 .replace(/<.*?>/g, '')
                                 .replace(/&#x2014;/g, '-'),
-                            barClassLight: p.appbar?.light,
-                            barClassMinimal: p.appbar?.minimal,
-                            barColor: p.appbar?.color,
+                            appbar: p.appbar || {},
                             descArr: p.desc,
                             url: p.linkLive
                         }
@@ -161,7 +159,7 @@ async function buildTemplates() {
     );
 }
 
-function interpolate(html, vars, removeUndefined = false) {
+function interpolate(html, vars = {}, keepUndefined = false) {
     const DECLARATIONS = Object
         .entries(vars)
         .map(([ key, value ]) => `let ${ key }=${ JSON.stringify(value) };`)
@@ -172,7 +170,7 @@ function interpolate(html, vars, removeUndefined = false) {
             try {
                 return eval(DECLARATIONS + g1) ?? '';
             } catch (e) {
-                return removeUndefined ? '' : m;
+                return keepUndefined ? m : '';
             }
         }
     );

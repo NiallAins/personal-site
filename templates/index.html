@@ -30,14 +30,16 @@
         
         <div class="header page-width-container">
             <header class="header__title">
-                <h1 class="header__title--primary">
-                    <span>Niall</span>
-                    <span>Ainsworth</span>
+                <h1>
+                    <span class="header__title--primary">
+                        <span>Niall</span>
+                        <span>Ainsworth</span>
+                    </span>
+                    <span class="header__title--secondary">
+                        <span>Design /</span>
+                        <span>Development</span>
+                    </span>
                 </h1>
-                <span class="header__title--secondary">
-                    <span>Design /</span>
-                    <span>Development</span>
-                </span>
             </header>
 
             <nav class="header__nav">
@@ -58,6 +60,7 @@
                 <button
                     id="header_navMore"
                     class="header__nav-more"
+                    aria-label="scroll page down to show project topics"
                 >
                     <span> Dive into Projects </span>
                 </button>
@@ -111,7 +114,10 @@
             </button>
         </div>
     </section>
-    <button class="page__close"></button>
+    <button
+        class="page__close"
+        aria-label="return to home region"
+    ></button>
 
 
     <!--
@@ -122,6 +128,9 @@
         id="page_contact"
         class="page--topic"
     >
+        <h2 class="sr-only">
+            Contact
+        </h2>
         <div class="block-layout page-width-container">
             <div class="block-layout__slot">
                 <a
@@ -185,7 +194,10 @@
             </div>
         </div>
     </section>
-    <button class="page__close"></button>
+    <button
+        class="page__close"
+        aria-label="return to home region"
+    ></button>
 
 
     <!--
@@ -196,7 +208,10 @@
         id="page_topic"
         class="page--topic"
     ></section>
-    <button class="page__close"></button>
+    <button
+        class="page__close"
+        aria-label="return to home region"
+    ></button>
 
 
     <!--
@@ -220,7 +235,8 @@
                 <a
                     id="project_image"
                     class="project__image"
-                    aria-label="Open project. Link is displaying a screenshot from the project."
+                    aria-label="Link to project, displaying a screenshot from the project."
+                    tabindex="-1"
                 ></a>
                 <p
                     id="project_desc"
@@ -274,6 +290,7 @@
             <button
                 id="project_close"
                 class="project__close"
+                aria-label="return to project topic region"
             >
                 <span> More projects </span>
             </button>

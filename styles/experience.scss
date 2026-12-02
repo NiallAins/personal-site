@@ -72,10 +72,13 @@ $cv-bp-sm: '(max-width: 40rem)';
     color: $cv-c-font;
     background: $cv-c-bg;
 
-    a:hover {
-        text-decoration: underline;
-    }
+    a {
+        @include focus-outline;
 
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 
     //
     // Grid layout
@@ -165,12 +168,14 @@ $cv-bp-sm: '(max-width: 40rem)';
         aspect-ratio: 1;
         border-radius: 5%;
         border-bottom-left-radius: 50%;
+        margin-bottom: -1rem;
         background: url(assets/profile.jpg);
         background-size: 135%;
         background-position: 45% 52%;
 
         @media #{ $cv-bp-md } {
             border-radius: 50%;
+            margin-bottom: 1.5rem;
             background-size: 120%;
             background-position: center;
         }
@@ -178,6 +183,7 @@ $cv-bp-sm: '(max-width: 40rem)';
 
     &__header {
         &-title {
+            display: block;
             margin: 0.5rem 0 0;
             font-size: $cv-f-title;
             font-weight: 400;
@@ -189,6 +195,7 @@ $cv-bp-sm: '(max-width: 40rem)';
         }
         
         &-subtitle {
+            display: block;
             color: $cv-c-primary;
             font-size: $cv-f-head;
             font-weight: 600;
@@ -422,6 +429,10 @@ $cv-bp-sm: '(max-width: 40rem)';
         .cv {
             margin: 0 auto;
             zoom: 1.125;
+
+            &__section {
+                margin-top: -0.5rem;
+            }
         }
 
         .experience {

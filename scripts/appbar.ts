@@ -12,10 +12,9 @@ import {
 //
 
 declare const window: Window & {
+    appbarStandalone: string,
     umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any }
-    appbarStandalone: string
 };
-window.appbarStandalone = '{{ isStandalone }}';
 if (window.appbarStandalone) {
     const APPBAR_STYLE = document.createElement('link');
     APPBAR_STYLE.setAttribute('rel', 'stylesheet');
@@ -24,7 +23,7 @@ if (window.appbarStandalone) {
 
     const APPBAR_TEMPLATE = document.createElement('div');
     APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
-    document.body.prepend(APPBAR_TEMPLATE);
+    document.body.prepend(APPBAR_TEMPLATE.children[0]);
 
     const APPBAR_ANALYTICS = document.createElement('script');
     APPBAR_ANALYTICS.setAttribute('src', '{{ umamiSrc }}');
@@ -47,14 +46,19 @@ if (window.appbarStandalone) {
 
 
 //
-// Set back link
+// Set back link style
 //
 
 const
+    EL_APPBAR = document.getElementById('appbar') as HTMLDivElement,
     EL_LINK = document.getElementById('appbar_headerLink') as HTMLAnchorElement,
     HAS_BACK =
         location.href.indexOf('?' + URL_QUERY_HAS_BACK) !== -1 ||
         window.sessionStorage.getItem(TOKEN_PREVIOUS_VISIT) === TOKEN_PREVIOUS_VISIT_SET;
+
+if (HAS_BACK) {
+    EL_APPBAR.classList.add('appbar--has-back');
+}
 
 EL_LINK.innerText = HAS_BACK ? 'Back to projects' : 'More projects';
 if (!HAS_BACK) {
@@ -68,7 +72,7 @@ if (!HAS_BACK) {
 
 let timeoutAbout = -1;
 const
-    EL_ABOUT_BUTTON = document.getElementById('appbar_headerAboutButton') as HTMLButtonElement,
+    EL_ABOUT_BUTTON = document.getElementById('appbar_headerAboutButton') as HTMLButtonElement | undefined,
     EL_ABOUT_SCRIM = document.getElementById('appbar_headerAboutScrim') as HTMLDivElement,
     EL_ABOUT = document.getElementById('appbar_headerAbout') as HTMLElement;
 
@@ -89,9 +93,12 @@ function toggleAbout(close = false) {
     }
 }
 
-EL_ABOUT_BUTTON.classList.add(CLASS_PAGE_INACTIVE);
-EL_ABOUT_BUTTON.onclick = () => toggleAbout();
-EL_ABOUT_SCRIM.onclick = () => toggleAbout(true);
+if (EL_ABOUT_BUTTON) {
+    EL_ABOUT_BUTTON.classList.add(CLASS_PAGE_INACTIVE);
+    EL_ABOUT_BUTTON.onclick = () => toggleAbout();
+    EL_ABOUT_SCRIM.onclick = () => toggleAbout(true);
+}
+
 
 
 //
@@ -99,23 +106,23 @@ EL_ABOUT_SCRIM.onclick = () => toggleAbout(true);
 //
 
 let timeoutClose = -1;
-const 
-    EL_APP = document.getElementById('appbar') as HTMLDivElement,
-    EL_CLOSE = document.getElementById('appbar_headerClose') as HTMLButtonElement;
+const EL_CLOSE = document.getElementById('appbar_headerClose') as HTMLButtonElement | undefined;
 
 function toggleClose() {
     toggleAbout(true);
     clearTimeout(timeoutClose);
-    if (EL_APP.classList.contains(CLASS_PAGE_CLOSING)) {
-        EL_APP.classList.remove(CLASS_PAGE_INACTIVE)
-        timeoutClose = setTimeout(() => EL_APP.classList.remove(CLASS_PAGE_CLOSING));
+    if (EL_APPBAR.classList.contains(CLASS_PAGE_CLOSING)) {
+        EL_APPBAR.classList.remove(CLASS_PAGE_INACTIVE)
+        timeoutClose = setTimeout(() => EL_APPBAR.classList.remove(CLASS_PAGE_CLOSING));
     } else {
-        EL_APP.classList.add(CLASS_PAGE_CLOSING);
+        EL_APPBAR.classList.add(CLASS_PAGE_CLOSING);
         timeoutClose = setTimeout(
-            () => EL_APP.classList.add(CLASS_PAGE_INACTIVE),
+            () => EL_APPBAR.classList.add(CLASS_PAGE_INACTIVE),
             DURATION_SH
         );
     }
 }
 
-EL_CLOSE.onclick = () => toggleClose();
+if (EL_CLOSE) {
+    EL_CLOSE.onclick = () => toggleClose();
+}

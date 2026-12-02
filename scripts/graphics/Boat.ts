@@ -2,9 +2,9 @@ import * as Three from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { _DEBUG_log } from "../_debug";
 import { isTouchEvent, KEYS, toggleKeyLock } from "./Inputs";
-import { renderSingleIso, ptToScreen } from "./terrain";
+import { ptToScreen } from "./terrain";
 import { Splash } from './Splash';
-import { BREAKPOINT_MOBILE, CAN_QUALITY, CLASS_BOAT_ACTIVE, COLOR_TEXT_L, COLOR_TEXT_SHADOW, EL_BOAT, INV_45, ISO_SCALE_LG } from '../consts';
+import { CAN_QUALITY, CLASS_BOAT_ACTIVE, CLASS_BOAT_HIDE_FOCUS, CLASS_BOAT_INACTIVE, CLASS_PAGE_DISABLE, COLOR_TEXT_L, COLOR_TEXT_SHADOW, EL_BOAT, EL_PAGE_MAIN, INV_45, ISO_SCALE_LG } from '../consts';
 import { Canvas } from './Canvas';
 import { zUnit as Z_UNIT } from './main';
 import { Cublet } from './Cublet';
@@ -80,6 +80,8 @@ export class Boat {
     protected static readonly MODEL_SRC: string = './assets/boat.glb';
     protected static readonly MODEL_ROT_X: number = 35.264 * (Math.PI / 180);
     protected static readonly MODEL_ROT_Y: number = 0.25 * Math.PI;
+    protected static readonly LIGHT_ACTIVE: number = 2.75;
+    protected static readonly LIGHT_INACTIVE: number = 1.5;
     protected static readonly COLLECT_DIST2: number = 5 ** 2;
     public static readonly CAN_CENTER_X = Boat.CAN_W * 0.5;
     public static readonly CAN_CENTER_Y = Boat.CAN_CENTER_X + (Boat.CAN_W * 0.125);
@@ -157,6 +159,7 @@ export class Boat {
     private touchClick = false;
     private wasTouchClick = false;
     private winState = false;
+    private readonly LIGHT: Three.DirectionalLight;
     private readonly CAN: HTMLCanvasElement;
     private readonly GUI = {
         fade: 0,
@@ -209,29 +212,30 @@ export class Boat {
                     }
                 }
             });
-            window.addEventListener('click', e => e.target !== EL_BOAT ? this.toggleControls.bind(this, false) : null);
-            window.addEventListener('mousewheel', this.toggleControls.bind(this, false));
-            window.addEventListener('keydown', e => e.code === 'Escape' ? this.toggleControls.bind(this, false) : null);
-            window.addEventListener('keydown', e => e.code === 'Tab' ? this.toggleControls.bind(this, false) : null);
+            EL_BOAT.addEventListener('focus', () => EL_BOAT.classList.remove(CLASS_BOAT_HIDE_FOCUS));
+            window.addEventListener('click', e => e.target !== EL_BOAT ? this.toggleControls(false) : null);
+            window.addEventListener('mousewheel', () => this.toggleControls(false));
+            window.addEventListener('keydown', e => e.code === 'Escape' ? this.toggleControls(false) : null);
+            window.addEventListener('keydown', e => e.code === 'Tab' ? this.toggleControls(false) : null);
         }
 
         const
             SCENE = new Three.Scene(),
             CTX = new Three.WebGLRenderer(),
-            LIGHT = new Three.DirectionalLight(0xffffff, 2),
             CAM = new Three.OrthographicCamera(
                 -1, 1,
                 1, -1,
                 1, 2000
             );
+        this.LIGHT = new Three.DirectionalLight(0xffffff, Boat.LIGHT_INACTIVE);
 
         CTX.setSize(Boat.CAN_W * CAN_QUALITY, Boat.CAN_W * CAN_QUALITY);
         CTX.setClearColor(0x00ff00, 0);
         this.CAN = CTX.domElement;
 
-        LIGHT.position.set(10, 20, 10);
-        SCENE.add(LIGHT);
-
+        this.LIGHT.position.set(30, 30, 20);
+        SCENE.add(this.LIGHT);
+        
         CAM.position.set(0, 0, 100);
         this._renderModel = () => CTX.render(SCENE, CAM);
 
@@ -471,8 +475,11 @@ export class Boat {
 
         // Button
         if (this.allowControl) {
-            EL_BOAT.style.left = (sx - (Boat.CAN_CENTER_X * Boat.BUTTON_SCALE)) + 'px';
-            EL_BOAT.style.top = (sy - (Boat.CAN_CENTER_Y * Boat.BUTTON_SCALE) - window.scrollY) + 'px';
+            EL_BOAT.style.left = (0.5 * Math.floor(2 * (sx - (Boat.CAN_CENTER_X * Boat.BUTTON_SCALE)))) + 'px';
+            EL_BOAT.style.top = (0.5 * Math.floor(2 * (sy - (Boat.CAN_CENTER_Y * Boat.BUTTON_SCALE) - window.scrollY))) + 'px';
+            const TILT = 0.75 - (horZ / 250);
+            EL_BOAT.classList.toggle(CLASS_BOAT_INACTIVE, TILT <= 0);
+            EL_BOAT.style.scale = `1 ${ TILT }`;
         }
 
         // renderSingleIso(
@@ -485,6 +492,7 @@ export class Boat {
     }
 
     public toggleControls(state: boolean) {
+        this.LIGHT.intensity = state ? Boat.LIGHT_ACTIVE : Boat.LIGHT_INACTIVE;
         this.hasControl = state;
         if (!this.GUI.controlsComplete) {
             if (!state && this.GUI.fade > 0) {
@@ -533,6 +541,7 @@ export class Boat {
 
     private _reset(isQuick: boolean = false) {
         this.a = new Vec(0, 0, 0);
+        EL_BOAT.classList.add(CLASS_BOAT_HIDE_FOCUS);
 
         if (isQuick) {
             this.hasControl = true;
@@ -555,6 +564,9 @@ export class Boat {
 
     // Z position
     private _moveJump(dT: number) {
+        if (this.touchClick) {
+            EL_PAGE_MAIN.classList.add(CLASS_PAGE_DISABLE);
+        }
         this.fP.z +=
             (this.winState || this.touchClick ? Boat.DP_JUMP_LG : Boat.DP_JUMP_SM) *
             (this.surface === eSurface.Land ? 0.5 : 1) / dT;
@@ -830,6 +842,7 @@ export class Boat {
     private _onJumpEnd() {
         this.flipXActive = false;
         this.flipYActive = false;
+        EL_PAGE_MAIN.classList.remove(CLASS_PAGE_DISABLE);
 
         // Detect crash
         const

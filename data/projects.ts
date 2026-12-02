@@ -2,6 +2,122 @@ import {tTopicData, ePageTag } from "../scripts/types";
 
 export const PROJECT_DATA: tTopicData[] = [
     {
+        "title": "Music / Sound",
+        "projects": [
+            {
+                "title": "TinyTone",
+                "year": 2025,
+                "desc": [
+                    "TinyTone is a web app and small library built on JavaScript's Web Audio API. The app allows you to create audio tones by combining audio textures, envelopes, and effects, then export them to use in your projects along with a library to control them.",
+                    "I created TinyTone so I could have a dynamic audio library to create effects for other projects &#x2014; as well as an excuse to dive into modular synths and audio production.",
+                    "The app has a complex node-and-plug interface implemented in HTML Canvas, as well as several custom range input components to allow user input across each effects module."
+                ],
+                "linkLive": "https://niallains.github.io/tinytone",
+                "linkCode": "https://github.com/niallains/tinytone",
+                "tags": [
+                    ePageTag.Javascipt,
+                    ePageTag.Canvas,
+                    ePageTag.WebAudio
+                ],
+                "appbar": {
+                    "minimal": true,
+                    "color": "#24242e",
+                    "hideAbout": true
+                }
+            },
+            {
+                "title": "Every Chord",
+                "year": 2023,
+                "desc": [
+                    "Every Chord is an app for exploring musical chords and chord voicings. Chords can either be generated from a scale, or input as text &#x2014; a heuristics algorithm will then find the best fingerings available based on the instrument and tuning system provided.",
+                    "Chord sheets can also be generated, saved, and printed off.",
+                    "This project slowly evolved from several other algorithms and visualisations I had created while studying chords and music theory. I was also able to use my project <b><i>TinyTone</i></b> to create WebAudio playback sounds. The codebase remains a Frankenstein mash up of these pieces, but stumbles along for now."
+                ],
+                "linkLive": "https://niallains.github.io/every-chord",
+                "linkCode": "https://github.com/NiallAins/every-chord",
+                "tags": [
+                    ePageTag.Javascipt,
+                    ePageTag.WebAudio
+                ],
+                "appbar": {
+                    "light": true
+                }
+            },
+            {
+                "title": "Clever Keys",
+                "year": 2021,
+                "desc": [
+                    "Clever Keys is an interactive education website, created to accompany the Clever Keys children's music books.",
+                    "I designed this site to align with the colours and style of the books' covers &#x2014; as designed by their author Kayleigh Hennessy.",
+                    "The site is made using VueJs, with PHP in the backend. The site contains an integrated Stripe storefront, animated sections based on pages from the book, and an interactive piano to play along with lessons."
+                ],
+                "linkLive": "https://niallains.github.io/cleverkeys-demo/dist",
+                "linkCode": "https://github.com/NiallAins/cleverkeys-demo",
+                "tags": [
+                    ePageTag.VueJs,
+                    ePageTag.StripeAPI,
+                    ePageTag.PHP
+                ],
+                "appbar": {
+                    "color": "#222222"
+                }
+            },
+            {
+                "title": "TinWhistler",
+                "year": 2023,
+                "desc": [
+                    "TinWhistler translates standard ABC music notation into whistle and flute specific notation.",
+                    "I designed this app to help both beginner music students, and music teachers.",
+                    "The app can translate any tune notated in the ABC standard, and transpose for any key of whistle or flute."
+                ],
+                "linkLive": "https://niallains.github.io/tin-whistler",
+                "linkCode": "https://github.com/NiallAins/tin-whistler",
+                "tags": [
+                    ePageTag.Javascipt
+                ],
+                "appbar": {
+                    "light": true
+                }
+            },
+            {
+                "title": "Musical scale generator",
+                "year": 2025,
+                "desc": [
+                    "I created this Musical Scale Generator as a visual explaination for how musical scales are derived. The app allows you to change the initial parameters of the standard western scale to show how this creates new scales.",
+                    "This app also contains a playable piano which changes layout to match the scales you create."
+                ],
+                "linkLive": "https://niallains.github.io/generate-scales",
+                "linkCode": "https://github.com/NiallAins/generate-scales",
+                "tags": [
+                    ePageTag.Javascipt,
+                    ePageTag.Canvas,
+                    ePageTag.WebAudio
+                ],
+                "appbar": {
+                    "light": true
+                }
+            },
+            {
+                "title": "The Gibberish Poet",
+                "year": 2025,
+                "desc": [
+                    "A Gibberish poet writes poems in Gibberish ... or are they?",
+                    "I created this as an experiment with randomness and Zipfian distribution. The app generates random words &#x2014; but in a cadence and distribution that matches natural language. This gives the illusion that the poems are understandable if you were to just study them for long enough.",
+                    "The words of each poem are all pronounceable, allowing you to read each poem aloud, feeling rhythim and punctuation devoid of any literal meaning.",
+                    "Each poem is generated with a seed that can be used to recreate or share."
+                ],
+                "linkLive": "https://niallains.github.io/gibberish-poet",
+                "linkCode": "https://github.com/NiallAins/gibberish-poet",
+                "tags": [
+                    ePageTag.Javascipt
+                ],
+                "appbar": {
+                    "light": true
+                }
+            }
+        ]
+    },
+    {
         "title": "Design / Colour",
         "projects": [
             {
@@ -199,121 +315,6 @@ export const PROJECT_DATA: tTopicData[] = [
         ]
     },
     {
-        "title": "Music / Sound",
-        "projects": [
-            {
-                "title": "TinyTone",
-                "year": 2025,
-                "desc": [
-                    "TinyTone is a web app and small library built on JavaScript's Web Audio API. The app allows you to create audio tones by combining audio textures, envelopes, and effects, then export them to use in your projects along with a library to control them.",
-                    "I created TinyTone so I could have a dynamic audio library to create effects for other projects &#x2014; as well as an excuse to dive into modular synths and audio production.",
-                    "The app has a complex node-and-plug interface implemented in HTML Canvas, as well as several custom range input components to allow user input across each effects module."
-                ],
-                "linkLive": "https://niallains.github.io/tinytone",
-                "linkCode": "https://github.com/niallains/tinytone",
-                "tags": [
-                    ePageTag.Javascipt,
-                    ePageTag.Canvas,
-                    ePageTag.WebAudio
-                ],
-                "appbar": {
-                    "minimal": true,
-                    "color": "#24242e"
-                }
-            },
-            {
-                "title": "Every Chord",
-                "year": 2023,
-                "desc": [
-                    "Every Chord is an app for exploring musical chords and chord voicings. Chords can either be generated from a scale, or input as text &#x2014; a heuristics algorithm will then find the best fingerings available based on the instrument and tuning system provided.",
-                    "Chord sheets can also be generated, saved, and printed off.",
-                    "This project slowly evolved from several other algorithms and visualisations I had created while studying chords and music theory. I was also able to use my project <b><i>TinyTone</i></b> to create WebAudio playback sounds. The codebase remains a Frankenstein mash up of these pieces, but stumbles along for now."
-                ],
-                "linkLive": "https://niallains.github.io/every-chord",
-                "linkCode": "https://github.com/NiallAins/every-chord",
-                "tags": [
-                    ePageTag.Javascipt,
-                    ePageTag.WebAudio
-                ],
-                "appbar": {
-                    "light": true
-                }
-            },
-            {
-                "title": "Clever Keys",
-                "year": 2021,
-                "desc": [
-                    "Clever Keys is an interactive education website, created to accompany the Clever Keys children's music books.",
-                    "I designed this site to align with the colours and style of the books' covers &#x2014; as designed by their author Kayleigh Hennessy.",
-                    "The site is made using VueJs, with PHP in the backend. The site contains an integrated Stripe storefront, animated sections based on pages from the book, and an interactive piano to play along with lessons."
-                ],
-                "linkLive": "https://niallains.github.io/cleverkeys-demo/dist",
-                "linkCode": "https://github.com/NiallAins/cleverkeys-demo",
-                "tags": [
-                    ePageTag.VueJs,
-                    ePageTag.StripeAPI,
-                    ePageTag.PHP
-                ],
-                "appbar": {
-                    "color": "#222222"
-                }
-            },
-            {
-                "title": "TinWhistler",
-                "year": 2023,
-                "desc": [
-                    "TinWhistler translates standard ABC music notation into whistle and flute specific notation.",
-                    "I designed this app to help both beginner music students, and music teachers.",
-                    "The app can translate any tune notated in the ABC standard, and transpose for any key of whistle or flute."
-                ],
-                "linkLive": "https://niallains.github.io/tin-whistler",
-                "linkCode": "https://github.com/NiallAins/tin-whistler",
-                "tags": [
-                    ePageTag.Javascipt
-                ],
-                "appbar": {
-                    "light": true
-                }
-            },
-            {
-                "title": "Musical scale generator",
-                "year": 2025,
-                "desc": [
-                    "I created this Musical Scale Generator as a visual explaination for how musical scales are derived. The app allows you to change the initial parameters of the standard western scale to show how this creates new scales.",
-                    "This app also contains a playable piano which changes layout to match the scales you create."
-                ],
-                "linkLive": "https://niallains.github.io/generate-scales",
-                "linkCode": "https://github.com/NiallAins/generate-scales",
-                "tags": [
-                    ePageTag.Javascipt,
-                    ePageTag.Canvas,
-                    ePageTag.WebAudio
-                ],
-                "appbar": {
-                    "light": true
-                }
-            },
-            {
-                "title": "The Gibberish Poet",
-                "year": 2025,
-                "desc": [
-                    "A Gibberish poet writes poems in Gibberish ... or are they?",
-                    "I created this as an experiment with randomness and Zipfian distribution. The app generates random words &#x2014; but in a cadence and distribution that matches natural language. This gives the illusion that the poems are understandable if you were to just study them for long enough.",
-                    "The words of each poem are all pronounceable, allowing you to read each poem aloud, feeling rhythim and punctuation devoid of any literal meaning.",
-                    "Each poem is generated with a seed that can be used to recreate or share."
-                ],
-                "linkLive": "https://niallains.github.io/gibberish-poet",
-                "linkCode": "https://github.com/NiallAins/gibberish-poet",
-                "tags": [
-                    ePageTag.Javascipt
-                ],
-                "appbar": {
-                    "light": true
-                }
-            }
-        ]
-    },
-    {
         "title": "Games",
         "projects": [
             {
@@ -332,7 +333,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.WebAudio
                 ],
                 "appbar": {
-                    "color": "#111111"
+                    "color": "#111111",
+                    "hideAbout": true
                 }
             },
             {

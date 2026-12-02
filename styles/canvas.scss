@@ -36,9 +36,19 @@
         cursor: default;
         border-radius: 100%;
 
+        &:not(.#{ $cl-boat-active }) {
+            @include focus-outline;
+        }
+
         .#{ $cl-page-inactive } &,
+        &.#{ $cl-boat-inactive },
         &.#{ $cl-boat-active } {
             pointer-events: none;
+        }
+
+        &.#{ $cl-boat-inactive },
+        &.#{ $cl-boat-hide-focus } {
+            opacity: 0;
         }
     }
 }

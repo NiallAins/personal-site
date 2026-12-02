@@ -10,6 +10,10 @@
     .#{ $cl-page-inactive } > & {
         display: none;
     }
+
+    .#{ $cl-page-disable } > & {
+        pointer-events: none;
+    }
     
     &__section {
         width: 50%;

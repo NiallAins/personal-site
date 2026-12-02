@@ -240,7 +240,7 @@ export class Ease {
         type: 'forwardstart' | 'forwardcomplete' | 'backwardstart' | 'backwardcomplete',
         func: () => void,
         once: boolean = false
-    ): number {
+    ): () => void {
         const id = Math.max(...this._eventListeners.map(l => l.id)) + 1;
         this._eventListeners.push({
             id,
@@ -249,14 +249,12 @@ export class Ease {
             once,
             func
         });
-        return id;
-    }
-
-    public removeEventListener(id?: number) {
-        const L = this._eventListeners.findIndex(l => l.id === id);
-        if (L !== -1) {
-            this._eventListeners.splice(L, 1);
-        }
+        return () => {
+            const L = this._eventListeners.findIndex(l => l.id === id);
+            if (L !== -1) {
+                this._eventListeners.splice(L, 1);
+            }
+        };
     }
 
     public map(from: number, to: number = 0, float: boolean = false) {

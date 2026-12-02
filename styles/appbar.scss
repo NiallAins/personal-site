@@ -179,14 +179,6 @@ body {
         }
     }
 
-    &--minimal &__header {
-        &-about,
-        &-link--about,
-        &-close {
-            display: none;
-        }
-    }
-
     &--light &__header {
         &-icon {
             opacity: 1;
@@ -197,6 +189,12 @@ body {
             &:focus-visible {
                 outline-color: $c-text-l-outline-d;
             }
+        }
+    }
+
+    &--has-back &__header {
+        &-link--about {
+            display: none;
         }
     }
 

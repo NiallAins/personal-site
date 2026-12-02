@@ -164,9 +164,12 @@ $dur-main-close-delay:     $dur-topic-button-up + $dur-topic-cublet-up;
 //
 
 $cl-page-vp-sm-landscape:   "page--vp-sm-landscape";
+$cl-boat-hide-focus:        "canvas__boat--hide-focus";
+$cl-boat-inactive:          "canvas__boat--inactive";
 $cl-boat-active:            "canvas__boat--active";
 $cl-page-post-fouc:         "page--post-fouc";
 $cl-page-inactive:          "page--inactive";
+$cl-page-disable:           "page--disable";
 $cl-page-closing:           "page--closing";
 $cl-page-sub-opening:       "page--sub-opening";
 $cl-project-link-missing:   "project__link--missing";

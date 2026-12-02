@@ -26,10 +26,12 @@
 
         &--primary {
             @include header-1;
+            display: block;
         }
         
         &--secondary {
             @include header-2;
+            display: block;
         }
     }
 

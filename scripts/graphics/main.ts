@@ -1,6 +1,6 @@
 import {
     SKY_HEIGHT_RATIO,
-    DURATION_PAGE_OPEN, DURATION_MAIN_CLOSE_DELAY,
+    DURATION_PAGE_OPEN,
     ISO_SCALE_LG, ISO_SCALE_SM,
     X_UNIT_SCALE, Y_UNIT_SCALE, Z_UNIT_SCALE, ROW_HEIGHT_SCALE,
     LABEL_DEPRESS_Z_SCALE, LABEL_LETTER_HEIGHT, LABEL_LINE_HEIGHT, LABEL_Z_SCALE,
@@ -44,7 +44,9 @@ let
     paused: boolean = false,
     renderSingleFrame: boolean = false,
     fades: Ease[] = [],
-    sectionOpenTimeout: number = -1;
+    sectionOpenTimeout: number = -1,
+    clearAniCbLabel: (() => void) | null = null,
+    clearAniCbFade: (() => void) | null = null;
 
 export let
     isoScale: number = 1,
@@ -59,13 +61,15 @@ export let
 
 export function toggleSectionOpen(open: boolean, sectionI: number = -1) {
     clearTimeout(sectionOpenTimeout);
+    clearAniCbLabel?.();
+    clearAniCbFade?.();
 
     if (open) {
         if (sectionI !== -1) {
-            LABELS[sectionI].pressAni.addEventListener(
+            clearAniCbLabel = LABELS[sectionI].pressAni.addEventListener(
                 'backwardstart',
                 () => {
-                    fades[sectionI].addEventListener(
+                    clearAniCbFade = fades[sectionI].addEventListener(
                         'forwardcomplete',
                         () => paused = true,
                         true
