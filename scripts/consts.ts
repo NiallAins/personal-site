@@ -38,7 +38,7 @@ export const
 
 export const
     EL_ROOT                        = document.documentElement,
-    EL_BODY                        = getEl('body'),
+    EL_BODY                        = document.body,
     EL_PAGE_MAIN                   = getEl('#page_main'),
     EL_TOPICS                      = getEl('#topics'),
     EL_HEADER_NAV_LINKS_EXPERIENCE = getEl('#header_navLinksExperience'),
