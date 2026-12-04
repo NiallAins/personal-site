@@ -47,7 +47,9 @@ if [ "$1" == "prod" ]; then
             # Push to secondary repo, to serve on standard github pages url
             node ./build-scripts/util.js "Pushing to secondary repo..." 11
             node ./build-scripts/replace-base.js
+            git add *
             git rm CNAME
+            git commit -m "Auto-deploy"
             git push secondary prod:main -f
 
             # Return to main
