@@ -44,6 +44,9 @@ if [ "$1" == "prod" ]; then
             git commit -m "Auto-deploy"
             git push origin prod -f
 
+            # Push to secondary repo, to serve on standard github pages url
+            git push secondary main -f
+
             # Return to main
             git checkout main
             node ./build-scripts/util.js "Deploy successful" 12 g &&
