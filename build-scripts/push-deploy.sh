@@ -26,7 +26,6 @@ if [ "$1" == "prod" ]; then
 
             # Restructure with /dist at root
             git add *
-            git rm -r -f ./build-scripts
             git rm -r -f ./data
             git rm -r -f ./public
             git rm -r -f ./scripts
