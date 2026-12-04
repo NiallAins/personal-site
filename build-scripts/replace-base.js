@@ -1,4 +1,4 @@
-import { BASE_PROD, BASE_PROD_SEC } from './build-vars';
+import { BASE_PROD, BASE_PROD_SEC } from './build-vars.js';
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 [
