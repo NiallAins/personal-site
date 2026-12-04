@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
     'script.js',
     'sitemap.txt',
     'appbar-script.js',
-    ...readdirSync(source, { withFileTypes: true })
+    ...readdirSync('.', { withFileTypes: true })
         .filter(dir => dir.isDirectory())
         .map(dir => [dir.name + '/index.html', dir.name + '/script.js'])
         .flat()
