@@ -22,7 +22,7 @@ if [ "$1" == "prod" ]; then
             # Build in prod mode
             npm run build-prod  &&
 
-            node ./build-scripts/util.js "Restructuring for production, then pushing to prod..." 11
+            node ./build-scripts/util.js "Restructuring for production..." 11
 
             # Restructure with /dist at root
             git add *
@@ -41,10 +41,12 @@ if [ "$1" == "prod" ]; then
             git mv README.prod.md README.md
 
             # Push to prod
+            node ./build-scripts/util.js "Pushing to prod..." 11
             git commit -m "Auto-deploy"
-            git push origin prod -f
+            # git push origin prod -f
 
             # Push to secondary repo, to serve on standard github pages url
+            node ./build-scripts/util.js "Pushing to secondary repo..." 11
             git push secondary main -f
 
             # Return to main
