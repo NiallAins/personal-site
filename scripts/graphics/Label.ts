@@ -19,6 +19,7 @@ import {
     BOAT_SECTION_SV
 } from "../consts";
 import { eEaseState } from "../types";
+import { isSafari } from "../util";
 import { Canvas } from "./Canvas";
 import { Ease } from "./Ease";
 import { isoScale as ISO_SCALE, labelIsoZ as LABEL_ISO_Z } from "./main";
@@ -204,23 +205,13 @@ export class LabelLetter {
             OFF_Y = (isViewportSmall ? LABEL_LETTER_HEIGHT_SM : LABEL_LETTER_HEIGHT) * 0.4,
             STROKE_OUTLINE = WIDTH_STROKE_OUTLINE * (2 / ISO_SCALE);
 
-        this.CAN_FG.setSize(CAN_W, CAN_H);
-        this.CAN_BG.setSize(CAN_W, CAN_H);
-
-        CTX_FG.strokeStyle = isViewportSmall ? COLOR_TEXT_L_OUTLINE_D : COLOR_TEXT_L_OUTLINE_L;
-        CTX_FG.fillStyle = COLOR_TEXT_L;
-        
-        CTX_BG.strokeStyle = '#0000';
-        CTX_BG.fillStyle = COLOR_TEXT_SHADOW;
-        CTX_BG.filter = `blur(${ LABEL_LETTER_SHADOW_BLUR }px)`;
-
         const FONT_PRE = `${ FONT_WEIGHT_SECTION } ${ FONT_SIZE }px`;
         let font = `${ FONT_PRE } ${ FONT_FAM_TITLE_PRIMARY }`;
         if (!document.fonts.check(font, this.LETTER)) {
             font = `${ FONT_PRE } ${ FONT_FAM_TITLE_FALLBACK }`;
         }
 
-        [CTX_FG, CTX_BG].forEach(c => {
+        const renderChar = (c: CanvasRenderingContext2D) => {
             c.save();
                 c.font = font;
                 c.textAlign = 'center';
@@ -233,6 +224,44 @@ export class LabelLetter {
                 c.strokeText(this.LETTER, 0, 0);
                 c.fillText(this.LETTER, 0, 0);
             c.restore();
-        });
+        };
+
+        this.CAN_FG.setSize(CAN_W, CAN_H);
+        this.CAN_BG.setSize(CAN_W, CAN_H);
+
+
+        if (isSafari()) {
+            // Fake blur required for safari
+            const SAFARI_BLUR = LABEL_LETTER_SHADOW_BLUR * 2;
+            CTX_FG.save();
+                CTX_FG.strokeStyle = '#0000';
+                CTX_FG.fillStyle = COLOR_TEXT_SHADOW;
+                CTX_BG.imageSmoothingQuality = 'high';
+                CTX_FG.imageSmoothingEnabled = true;
+                CTX_FG.scale(1 / SAFARI_BLUR, 1 / SAFARI_BLUR);
+                renderChar(CTX_FG);
+            CTX_FG.restore();
+            CTX_BG.save();
+                CTX_BG.imageSmoothingEnabled = true;
+                CTX_BG.imageSmoothingQuality = 'high';
+                this.CAN_BG.drawFromCanvas(this.CAN_FG.CAN, 0, 0, SAFARI_BLUR);
+            CTX_BG.restore();
+            CTX_FG.clearRect(0, 0, CAN_W, CAN_W);
+
+            CTX_FG.save();
+                CTX_FG.strokeStyle = isViewportSmall ? COLOR_TEXT_L_OUTLINE_D : COLOR_TEXT_L_OUTLINE_L;
+                CTX_FG.fillStyle = COLOR_TEXT_L;
+                renderChar(CTX_FG);
+            CTX_FG.restore();
+        } else {
+            CTX_FG.strokeStyle = isViewportSmall ? COLOR_TEXT_L_OUTLINE_D : COLOR_TEXT_L_OUTLINE_L;
+            CTX_FG.fillStyle = COLOR_TEXT_L;
+            renderChar(CTX_FG);
+            
+            CTX_BG.strokeStyle = '#0000';
+            CTX_BG.fillStyle = COLOR_TEXT_SHADOW;
+            CTX_BG.filter = `blur(${ LABEL_LETTER_SHADOW_BLUR }px)`;
+            renderChar(CTX_BG);
+        }
     }
 }

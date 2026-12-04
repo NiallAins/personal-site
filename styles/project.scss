@@ -182,8 +182,16 @@
     }
 
     &__close {
-        @include caret-button-text;
+        @include caret-button-empty;
         @include body-title;
+
+        &.#{ $cl-initial-visit } {
+            @include caret-button-text;
+        }
+
+        &:not(.#{ $cl-initial-visit }) &-content {
+            display: none;
+        }
 
         letter-spacing: 3px;
         color: $c-text-l;

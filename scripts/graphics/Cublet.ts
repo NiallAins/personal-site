@@ -1,4 +1,4 @@
-import { COLOR_TEXT_L, CUBLET_SEEDS } from "../consts";
+import { CAN_QUALITY, COLOR_TEXT_L, CUBLET_SEEDS } from "../consts";
 import { tPoint2, tPoint3 } from "../types";
 import { Rand, toKebabCase } from "../util";
 import { DATA as CUBLET_PIXELS } from "../../data/images";
@@ -43,9 +43,17 @@ export class Cublet {
     }
 
     public draw(can: Canvas, x: number, y: number, large: boolean = false) {
-        const HW = this._CAN.CAN.width * 0.5;
-        can.drawFromCanvas(this._CAN.CAN, x - HW, y - HW, large ? 2 : 1);
-
+        const
+            HW = this._CAN.CAN.width * 0.5,
+            SCALE = large ? 2 : 1,
+            SQUISH = LABELS[this.sectionI].pressAni.value * 0.25;
+        can.drawFromCanvas(
+            this._CAN.CAN,
+            x - HW,
+            y - HW + (SQUISH * ISO_SCALE * this._WIDTH * 2),
+            SCALE,
+            SCALE * (1 - SQUISH)
+        );
     }
 
     public setAngle(rand: boolean = false) {
@@ -88,15 +96,12 @@ export class Cublet {
         const
             W = this._WIDTH * ISO_SCALE * 1.8,
             C = this._CAN.CTX,
-            PTS = this._pts as any as tPoint2[],
-            SQUISH = LABELS[this.sectionI].pressAni.value * 0.25;
+            PTS = this._pts as any as tPoint2[];
 
         this._CAN.setSize(W, W);
         this._CAN.CTX.translate(W * 0.5, W * 0.5);
 
         C.save();
-            C.scale(1, 1 - SQUISH);
-            C.translate(0, SQUISH * ISO_SCALE * this._WIDTH);
             C.beginPath();
                 for (let i = 0; i < 4; i++) {
                     C.lineTo(...PTS[i]);

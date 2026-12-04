@@ -559,7 +559,7 @@ function renderCublet(
     }
     
     C.save();
-        // C.globalAlpha = fade ? Math.max(0, 1 - ((fade * 1.1) + cube.hideFade)) : 1;
+        C.globalAlpha = fade ? Math.max(0, 1 - ((fade * 1.1) + cube.hideFade)) : 1;
         cube.draw(
             can,
             x,

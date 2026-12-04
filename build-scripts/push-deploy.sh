@@ -42,7 +42,7 @@ if [ "$1" == "prod" ]; then
             # Push to prod
             node ./build-scripts/util.js "Pushing to prod..." 11
             git commit -m "Auto-deploy"
-            # git push origin prod -f
+            git push origin prod -f
 
             # Push to secondary repo, to serve on standard github pages url
             node ./build-scripts/util.js "Pushing to secondary repo..." 11

@@ -160,11 +160,13 @@ $w-layout-pad-bottom: 4.5rem;
             opacity $dur-sh $dur-lg,
             translate $dur-lg;
 
-        &:hover,
-        &:focus {
-            $hover-shift: 0.75rem;
-            translate: #{ $hover-shift * 2 } $hover-shift;
-        }
+        @include viewport(desktop) {
+            &:hover,
+            &:focus {
+                $hover-shift: 0.75rem;
+                translate: #{ $hover-shift * 2 } $hover-shift;
+            }
+        }   
 
         & > * {
             border: 2px solid $c-text-l;

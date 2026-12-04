@@ -100,6 +100,7 @@ export const
     CLASS_BOAT_HIDE_FOCUS: string = 'canvas__boat--hide-focus',
     CLASS_BOAT_INACTIVE: string = 'canvas__boat--inactive',
     CLASS_BOAT_ACTIVE: string = 'canvas__boat--active',
+    CLASS_INITIAL_VISIT: string = 'el--initial-visit',
     CLASS_PAGE_FOUC: string = 'page--fouc',
     CLASS_PAGE_INTRO: string = 'page--intro',
     CLASS_PAGE_INACTIVE: string = 'page--inactive',

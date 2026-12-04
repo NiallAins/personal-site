@@ -22,6 +22,10 @@
         z-index: $z-canvas-fg;
         transition: translate ease-out $dur-page-open;
 
+        .#{ $cl-page-fouc } & {
+            transition: unset;
+        }
+
         .#{ $cl-page-intro } &,
         .#{ $cl-page-closing } > & {
             pointer-events: none;

@@ -18,7 +18,8 @@ import {
     WIDTH_BLOCK_LABEL_PAD,
     VAR_LABEL_SCALE,
     URL_QUERY_HAS_BACK,
-    EL_BODY
+    EL_BODY,
+    CLASS_INITIAL_VISIT
 } from "./consts";
 import { PROJECT_DATA } from "../data/projects";
 import { renderFrame, toggleSectionOpen as toggleGraphicsSectionOpen, triggerIntro } from "./graphics/main";
@@ -306,7 +307,10 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
                 EL_PROJECT_LINK_CODE.classList.add(CLASS_PROJECT_LINK_MISSING);
             }
 
-            if (!isInitial) {
+            if (isInitial) {
+                EL_PROJECT_CLOSE.classList.add(CLASS_INITIAL_VISIT);
+            } else {
+                EL_PROJECT_CLOSE.classList.remove(CLASS_INITIAL_VISIT);
                 toggleGraphicsSectionOpen(true, topicIndex);
             }
             transitionPage(page, 0, currentOpenPage == ePages.Topic ? DURATION_PROJECT_OPEN_DELAY : 0);

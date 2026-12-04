@@ -45,8 +45,7 @@ let
     fades: Ease[] = [],
     sectionOpenTimeout: number = -1,
     clearAniCbLabel: (() => void) | null = null,
-    clearAniCbFade: (() => void) | null = null,
-    clearIntroAni: (() => void) | null = null;
+    clearAniCbFade: (() => void) | null = null;
 
 export let
     isoScale: number = 1,
@@ -58,7 +57,7 @@ export let
     labelDepressZ: number = 1,
     labelLetterSpaceIso: number = 1,
     labelLineHeighteIso: number = 1,
-    playIntro: boolean = false;
+    delayForIntro: boolean = false;
 
 
 //
@@ -161,14 +160,22 @@ export function toggleSectionOpen(open: boolean, sectionI: number = -1) {
 
 function animate(t: number = 0, dT: number = 1) {
     _DEBUG_logClear();
+    _DEBUG_logDt(dT);
 
-    if (playIntro) {
+    if (delayForIntro || !paused || renderSingleFrame) {
         Ease.step(dT);
+    }
+
+    if (INTRO_ANI.state) {
         renderIntro(CAN_SKY);
-    } else if (!paused || renderSingleFrame) {
-        _DEBUG_logDt(dT);
 
-        Ease.step(dT);
+        if (INTRO_ANI.value > 0.75) {
+            delayForIntro = false;
+            EL_BODY.classList.remove(CLASS_PAGE_INTRO);
+        }
+    }
+
+    if (!delayForIntro && (!paused || renderSingleFrame)) {
         renderTerrain(CAN_SEA, fades.map(f => f.value), t, dT, isViewportSmall);
         t = (t + (0.00075 * dT)) % 1;
         renderSingleFrame = false;
@@ -184,19 +191,8 @@ function animate(t: number = 0, dT: number = 1) {
 //
 
 export function triggerIntro() {
-    // Intro animation
     EL_BODY.classList.add(CLASS_PAGE_INTRO);
-    clearIntroAni?.();
-    clearIntroAni = INTRO_ANI.addEventListener(
-        'forwardcomplete',
-        () => {
-            EL_BODY.classList.remove(CLASS_PAGE_INTRO);
-            playIntro = false;
-            renderSky(CAN_SKY);
-        },
-        true
-    );
-    playIntro = true;
+    delayForIntro = true;
     INTRO_ANI.play(eEaseState.Forward, true);
 }
 
