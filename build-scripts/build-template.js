@@ -102,12 +102,12 @@ async function buildTemplates() {
 
             // Add page to sitemap
             SITEMAP.push(BASE_URL + '#' + TITLE_KEBAB);
-            if (p.linkLive) {
-                if (!p.externalLink) {
-                    SITEMAP.push(BASE_URL + TITLE_KEBAB);
-                } else if (p.linkLive.includes(BASE_DOMAIN)) {
-                    SITEMAP.push(p.linkLive);
-                }
+            if (!p.linkLive) {
+                return;
+            } else if (!p.externalLink) {
+                SITEMAP.push(BASE_URL + TITLE_KEBAB);
+            } else if (p.linkLive.includes(BASE_DOMAIN)) {
+                SITEMAP.push(p.linkLive);
             }
 
             mkdir(
