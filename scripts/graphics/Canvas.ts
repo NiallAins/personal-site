@@ -61,8 +61,10 @@ export class Canvas {
                 this.CTX.scale(1 / CAN_QUALITY, 1 / CAN_QUALITY);
                 this.CTX.drawImage(
                     can,
-                    x * CAN_QUALITY, y * CAN_QUALITY,
-                    can.width * (w ?? 1), can.height * (h ?? w ?? 1)
+                    x * CAN_QUALITY,
+                    y * CAN_QUALITY,
+                    can.width * (w ?? 1),
+                    can.height * (h ?? w ?? 1)
                 );
             this.CTX.restore();
         } else {

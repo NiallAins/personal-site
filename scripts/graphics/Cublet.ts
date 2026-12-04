@@ -44,8 +44,8 @@ export class Cublet {
 
     public draw(can: Canvas, x: number, y: number, large: boolean = false) {
         const
-            HW = this._CAN.CAN.width * 0.5,
-            SCALE = large ? 2 : 1,
+            HW = this._CAN.CAN.width * 0.5 / CAN_QUALITY,
+            SCALE = large ? 1.5 : 1,
             SQUISH = LABELS[this.sectionI].pressAni.value * 0.25;
         can.drawFromCanvas(
             this._CAN.CAN,

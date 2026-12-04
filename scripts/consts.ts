@@ -127,7 +127,7 @@ export const
     LABEL_LETTER_HEIGHT: number = 48,
     LABEL_LETTER_WIDTH_SM: number = 55,
     LABEL_LETTER_HEIGHT_SM: number = 36,
-    LABEL_LETTER_SHADOW_BLUR: number = 4,
+    LABEL_LETTER_SHADOW_BLUR: number = 3 * CAN_QUALITY,
     LABEL_Z_SCALE: number = 3,
     LABEL_DEPRESS_Z_SCALE: number = 1;
 
