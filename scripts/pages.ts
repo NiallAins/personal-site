@@ -17,10 +17,11 @@ import {
     HEIGHT_MAIN_SECTION_GAP_VS,
     WIDTH_BLOCK_LABEL_PAD,
     VAR_LABEL_SCALE,
-    URL_QUERY_HAS_BACK
+    URL_QUERY_HAS_BACK,
+    EL_BODY
 } from "./consts";
 import { PROJECT_DATA } from "../data/projects";
-import { renderFrame, toggleSectionOpen as toggleGraphicsSectionOpen } from "./graphics/main";
+import { renderFrame, toggleSectionOpen as toggleGraphicsSectionOpen, triggerIntro } from "./graphics/main";
 import { html, toKebabCase } from "./util";
 import { DATA_BG } from "../data/images";
 import { ePageTag, ePages } from "./types";
@@ -157,9 +158,11 @@ export function resize(pageHeight: number, viewportSm: boolean) {
 //
 
 export function openPageFromUrl() {
-    const HASH = window.location.hash
-        .toLowerCase()
-        .replace(/#?(.*?)(\?.*|$|\/.*)/, '$1');
+    const
+        HASH = window.location.hash
+            .toLowerCase()
+            .replace(/#?(.*?)(\?.*|$|\/.*)/, '$1'),
+        FIRST_VISIT = !window.sessionStorage.getItem(TOKEN_PREVIOUS_VISIT);
 
     let
         page = parseInt((Object.entries(ROUTES).find(r => r[1].toLowerCase() === HASH) || ['-1'])[0]),
@@ -180,7 +183,7 @@ export function openPageFromUrl() {
             if (project === -1) {
                 page = ePages.Main;
                 topic = -1;
-            } else if (!window.sessionStorage.getItem(TOKEN_PREVIOUS_VISIT)) {
+            } else if (FIRST_VISIT) {
                 initialLoadOnProject = true;
                 window.scrollTo(0, 0);
             }
@@ -205,7 +208,11 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
             toggleGraphicsSectionOpen(false, currentOpenTopic);
             transitionPage(page);
             setUrl(ROUTES[page]!, isInitial);
-            if (currentOpenTopic === -1) {
+            if (!window.sessionStorage.getItem(TOKEN_PREVIOUS_VISIT)) {
+                window.scrollTo(0, 0);
+                triggerIntro();
+                window.sessionStorage.setItem(TOKEN_PREVIOUS_VISIT, TOKEN_PREVIOUS_VISIT_SET);
+            } else if (currentOpenTopic === -1) {
                 window.scrollTo(0, 0);
             } else {
                 window.scrollTo(
@@ -214,7 +221,6 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
                 );
                 renderFrame();
             }
-            window.sessionStorage.setItem(TOKEN_PREVIOUS_VISIT, TOKEN_PREVIOUS_VISIT_SET);
         break;
 
         case ePages.Experience:
@@ -403,7 +409,7 @@ function transitionPage(pageTo: ePages, delay: number = 0, delayTo: number = 0) 
                     prevTopicFocusEl.focus();
                     prevTopicFocusEl = null;
                 } else {
-                    document.body.focus();
+                    EL_BODY.focus();
                 }
             }, DURATION_PAGE_OPEN);
         }, delay);

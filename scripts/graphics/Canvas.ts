@@ -37,16 +37,32 @@ export class Canvas {
     // Draw contents from another canvas, adjusting for CAN_QUALITY scaling
     public drawFromCanvas(
         can: HTMLCanvasElement,
+        x: number, y: number
+    ): void;
+    public drawFromCanvas(
+        can: HTMLCanvasElement,
+        x: number, y: number,
+        scale: number, scaleH?: number
+    ): void;
+    public drawFromCanvas(
+        can: HTMLCanvasElement,
+        sx: number, sy: number,
+        w: number, h: number,
+        dx: number, dy: number
+    ): void;
+    public drawFromCanvas(
+        can: HTMLCanvasElement,
         x: number, y: number,
         w?: number, h?: number,
-        dx?: number, dy?: number,
+        dx?: number, dy?: number
     ): void {
-        if (w === undefined) {
+        if (dx === undefined) { 
             this.CTX.save();
                 this.CTX.scale(1 / CAN_QUALITY, 1 / CAN_QUALITY);
                 this.CTX.drawImage(
                     can,
-                    x * CAN_QUALITY, y * CAN_QUALITY
+                    x * CAN_QUALITY, y * CAN_QUALITY,
+                    can.width * (w ?? 1), can.height * (h ?? w ?? 1)
                 );
             this.CTX.restore();
         } else {
@@ -54,9 +70,9 @@ export class Canvas {
                 this.CTX.drawImage(
                     can,
                     x * CAN_QUALITY, y * CAN_QUALITY,
-                    w * CAN_QUALITY, h! * CAN_QUALITY,
+                    w! * CAN_QUALITY, h! * CAN_QUALITY,
                     dx!, dy!,
-                    w, h!
+                    w!, h!
                 );
             this.CTX.restore();
         }

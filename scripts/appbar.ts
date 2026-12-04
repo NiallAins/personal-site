@@ -1,6 +1,7 @@
 import {
     CLASS_PAGE_CLOSING, CLASS_PAGE_INACTIVE, CLASS_PAGE_SUB_OPENING,
     DURATION_SH,
+    EL_BODY,
     TOKEN_PREVIOUS_VISIT, TOKEN_PREVIOUS_VISIT_SET,
     URL_QUERY_HAS_BACK
 } from "./consts";
@@ -23,7 +24,7 @@ if (window.appbarStandalone) {
 
     const APPBAR_TEMPLATE = document.createElement('div');
     APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
-    document.body.prepend(APPBAR_TEMPLATE.children[0]);
+    EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
 
     const APPBAR_ANALYTICS = document.createElement('script');
     APPBAR_ANALYTICS.setAttribute('src', '{{ umamiSrc }}');

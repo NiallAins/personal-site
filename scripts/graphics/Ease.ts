@@ -30,11 +30,10 @@ export class Ease {
     private _stateQueue: eEaseState[] = [];
     private _restarting: boolean = true;
     private _eventListeners: {
-        id: number,
         isForward: boolean,
         isStart: boolean,
         once: boolean,
-        func: () => void
+        callback: () => void
     }[] = [];
     private readonly _FRAMES_FORWARD: number;
     private readonly _FRAMES_BACKWARD: number;
@@ -47,7 +46,13 @@ export class Ease {
     ];
 
     constructor(
-        duration: number | [number, number, number?, number?, boolean?] = 1000,
+        duration:
+            number |
+            [
+                forward: number, backward: number,
+                delayForward?: number, delayBackward?: number,
+                preventDelayOnPlay?: boolean
+            ] = 1000,
         easeType: eEaseType | [eEaseType, eEaseType] = eEaseType.Ease
     ) {
         if (typeof duration === 'number') {
@@ -112,7 +117,7 @@ export class Ease {
                     // Trigger callback 
                     this._eventListeners = this._eventListeners.filter(l => {
                         if (l.isForward === IS_FORWARD && l.isStart) {
-                            l.func();
+                            l.callback();
                             return !l.once;
                         }
                         return true;
@@ -128,7 +133,7 @@ export class Ease {
                     // Trigger callback
                     this._eventListeners = this._eventListeners.filter(l => {
                         if (l.isForward === IS_FORWARD && !l.isStart) {
-                            l.func();
+                            l.callback();
                             return !l.once;
                         }
                         return true;
@@ -238,27 +243,21 @@ export class Ease {
 
     public addEventListener(
         type: 'forwardstart' | 'forwardcomplete' | 'backwardstart' | 'backwardcomplete',
-        func: () => void,
+        callback: () => void,
         once: boolean = false
     ): () => void {
-        const id = Math.max(...this._eventListeners.map(l => l.id)) + 1;
-        this._eventListeners.push({
-            id,
+        const LISTENER = {
             isForward: type === 'forwardstart' || type === 'forwardcomplete',
             isStart: type === 'forwardstart' || type === 'backwardstart',
             once,
-            func
-        });
-        return () => {
-            const L = this._eventListeners.findIndex(l => l.id === id);
-            if (L !== -1) {
-                this._eventListeners.splice(L, 1);
-            }
+            callback
         };
+        this._eventListeners.push(LISTENER);
+        return () => this._eventListeners.splice(this._eventListeners.indexOf(LISTENER), 1);
     }
 
     public map(from: number, to: number = 0, float: boolean = false) {
-        const MAP = to + ((from - to) * this._valueEase);
-        return float ? MAP : Math.floor(MAP);
+        const MAP = from + ((to - from) * this._valueEase);
+        return float ? Math.floor(MAP) : MAP;
     }
 }

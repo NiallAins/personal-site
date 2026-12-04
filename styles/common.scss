@@ -17,11 +17,18 @@ body {
     margin: 0;
     font-family: $f-fam-title;
     overflow-x: hidden;
-    opacity: 0;
-    transition: opacity $dur-lg;
 
-    &.#{ $cl-page-post-fouc } {
-        opacity: 1;
+    &.#{ $cl-page-fouc } {
+        opacity: 0;
+    }
+
+    &.#{ $cl-page-intro } {
+        section:not(.page--main),
+        .boat,
+        .topics {
+            opacity: 0;
+            transition: opacity $dur-lg;
+        }
     }
 }
 

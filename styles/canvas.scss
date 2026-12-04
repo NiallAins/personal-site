@@ -6,6 +6,7 @@
     &__sea {
         position: fixed;
         left: 0;
+        bottom: 0;
 
         @media (min-width: #{ $w-canvas-max }) {
             left: calc(0.5 * (100vw - #{ $w-canvas-max }));
@@ -13,7 +14,6 @@
     }
     
     &__sky {
-        bottom: 25svh;
         z-index: $z-canvas-bg;
     }
     
@@ -22,9 +22,10 @@
         z-index: $z-canvas-fg;
         transition: translate ease-out $dur-page-open;
 
+        .#{ $cl-page-intro } &,
         .#{ $cl-page-closing } > & {
             pointer-events: none;
-            translate: 0 100lvh;
+            translate: 0 100vh;
         }
     }
 

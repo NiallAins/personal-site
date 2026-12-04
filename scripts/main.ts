@@ -1,13 +1,15 @@
 import {
     BREAKPOINT_MOBILE,
-    CLASS_PAGE_POST_FOUC,
     EL_HEADER_NAV_MORE,
     FONT_FAM_TITLE_PRIMARY, FONT_FAM_TITLE_SRC,
     WIDTH_CANVAS_MAX, HEIGHT_CANVAS_MAX,
     VAR_PAGE_HEIGHT,
     WINDOW_RESIZE_DEBOUNCE,
     CLASS_PAGE_VP_SM_LANDSCAPE,
-    VAR_VP_HEIGHT
+    VAR_VP_HEIGHT,
+    EL_BODY,
+    EL_ROOT,
+    CLASS_PAGE_FOUC
 } from './consts';
 import { loadFont } from './util';
 import { init as initGraphics, setCanvasSize } from './graphics/main';
@@ -37,9 +39,9 @@ function resize(isInitial: boolean) {
     setCanvasSize(WIDTH, HEIGHT, RENDER_WIDTH, RENDER_HEIGHT, VP_SM, isInitial);
     pageResize(HEIGHT, VP_SM);
     prevWindowWidth = window.innerWidth;
-    document.documentElement.style.setProperty(VAR_VP_HEIGHT, VP_HEIGHT + 'px');
-    document.documentElement.style.setProperty(VAR_PAGE_HEIGHT, HEIGHT + 'px');
-    document.body.classList.toggle(CLASS_PAGE_VP_SM_LANDSCAPE, VP_SM_LANDSCAPE);
+    EL_ROOT.style.setProperty(VAR_VP_HEIGHT, VP_HEIGHT + 'px');
+    EL_ROOT.style.setProperty(VAR_PAGE_HEIGHT, HEIGHT + 'px');
+    EL_BODY.classList.toggle(CLASS_PAGE_VP_SM_LANDSCAPE, VP_SM_LANDSCAPE);
 }
 
 function moreClick() {
@@ -65,12 +67,8 @@ async function init() {
 
     window.onhashchange = () => openPageFromUrl();
     openPageFromUrl();
-    
-    // Hide FOUC
-    setTimeout(
-        () =>  document.body.classList.add(CLASS_PAGE_POST_FOUC),
-        1000
-    );
+
+    EL_BODY.classList.remove(CLASS_PAGE_FOUC);
 }
 
 init();

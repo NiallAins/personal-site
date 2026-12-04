@@ -327,9 +327,6 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
 
                     const CUBE = CUBLETS.find(c => c.hideFade < 1 && c.isoX === ISO_PT[0] && c.isoY === ISO_PT[1]);
                     if (CUBE) {
-                        C.strokeStyle = COLOR_TEXT_L;
-                        C.fillStyle = COLOR_TEXT_L;
-                        C.lineWidth = 2;
                         renderCublet(
                             can,
                             CUBE,
@@ -562,12 +559,12 @@ function renderCublet(
     }
     
     C.save();
-        C.globalAlpha = fade ? Math.max(0, 1 - ((fade * 1.1) + cube.hideFade)) : 1;
-        C.translate(
+        // C.globalAlpha = fade ? Math.max(0, 1 - ((fade * 1.1) + cube.hideFade)) : 1;
+        cube.draw(
+            can,
             x,
             y - (ISO_SCALE * (cube.inSea ? 0.875 : 1.75)) - (fade * Z_UNIT * 30)
         );
-        cube.draw(C);
     C.restore();
 }
 

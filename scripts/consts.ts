@@ -37,6 +37,8 @@ export const
 //
 
 export const
+    EL_ROOT                        = document.documentElement,
+    EL_BODY                        = getEl('body'),
     EL_PAGE_MAIN                   = getEl('#page_main'),
     EL_TOPICS                      = getEl('#topics'),
     EL_HEADER_NAV_LINKS_EXPERIENCE = getEl('#header_navLinksExperience'),
@@ -63,7 +65,6 @@ export const
 
 export const
     CAN_QUALITY = window.devicePixelRatio,
-    SKY_HEIGHT_RATIO: number = 0.75,
     MAX_SEA_ISO_DEPTH: number = 1.5,
     MIN_LAND_ISO_Z: number = -3,
     ISO_SCALE_LG: number = 14,

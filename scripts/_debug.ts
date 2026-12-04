@@ -1,4 +1,4 @@
-import { TARGET_FPS } from "./consts";
+import { EL_BODY, TARGET_FPS } from "./consts";
 import { WIDTH_PAGE_BG_MAX } from "./consts.scss";
 import { Canvas } from "./graphics/Canvas";
 import { renderSingleIso } from "./graphics/terrain";
@@ -57,7 +57,7 @@ function _DEBUG_renderLog(isDt: boolean, ...strs: any[]) {
     
     if (!LOG.elDt.parentElement) {
         const EL_CONTAIN = document.createElement('div');
-        document.body.appendChild(EL_CONTAIN);
+        EL_BODY.appendChild(EL_CONTAIN);
         EL_CONTAIN.appendChild(LOG.elDt);
         EL_CONTAIN.appendChild(LOG.elLog);
         EL_CONTAIN.style.position = 'fixed';
@@ -91,7 +91,7 @@ export function _DEBUG_showPreRenderTerrain(CAN_LAND_PRE_RENDER: Canvas) {
         return;
     }
 
-    document.body.appendChild(CAN_LAND_PRE_RENDER.CAN);
+    EL_BODY.appendChild(CAN_LAND_PRE_RENDER.CAN);
     CAN_LAND_PRE_RENDER.CAN.style.position = 'fixed';
     CAN_LAND_PRE_RENDER.CAN.style.top = '0px';
     CAN_LAND_PRE_RENDER.CAN.style.left = '0px';
@@ -120,7 +120,7 @@ export function _DEBUG_showTerrainControls() {
     }
 
     const EL = document.createElement('div');
-    document.body.appendChild(EL);
+    EL_BODY.appendChild(EL);
     EL.style.position = 'fixed';
     EL.style.padding = '0.5rem';
     EL.style.inset = '0 calc(100% - 200px) auto 0';

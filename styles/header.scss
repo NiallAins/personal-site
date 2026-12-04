@@ -12,6 +12,16 @@
         translate $dur-page-open,
         opacity $dur-page-open;
 
+    .#{ $cl-page-intro } & {
+        translate: 0 25svh;
+        transition: unset;
+
+        &__nav-links {
+            opacity: 0;
+            transition: unset;
+        }
+    }
+
     .#{ $cl-page-closing } > & {
         translate: 0 75svh;
         opacity: 0;
@@ -22,7 +32,9 @@
     }
 
     &__title {
-        display: contents;
+        &, &-container {
+            display: contents;
+        }
 
         &--primary {
             @include header-1;
@@ -37,7 +49,7 @@
 
     &__nav {
         display: contents;
-
+        
         &-links {
             display: flex;
             flex-wrap: wrap;
@@ -47,6 +59,7 @@
             margin: to-vh($h-min-sea) auto 0;
             justify-content: space-between;
             pointer-events: none;
+            transition: opacity $dur-page-open;
 
             &-button {
                 @include header-3;
@@ -74,6 +87,10 @@
     @include viewport(0, sm) {
         height: calc(#{ 100svh - 15svh } - #{ $w-page-pad });
         padding-top: 15svh;
+
+        .#{ $cl-page-intro } & {
+            translate: 0 12.5vh;
+        }
 
         &__title {
             &--primary,
