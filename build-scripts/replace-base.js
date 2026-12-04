@@ -10,14 +10,13 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
         .filter(dir => dir.isDirectory())
         .map(dir => [dir.name + '/index.html', dir.name + '/script.js'])
         .flat()
-        .filter(path => fs.existsSync(path))
+        .filter(path => existsSync(path))
 ]
-    .filter(path => fs.existsSync(path))
+    .filter(path => existsSync(path))
     .forEach(path => {
-        fs.writeFileSync(
+        writeFileSync(
             path,
-            fs
-                .readFileSync(path, 'utf8')
+            readFileSync(path, 'utf8')
                 .replaceAll(BASE_PROD, BASE_PROD_SEC)
         );
     });
