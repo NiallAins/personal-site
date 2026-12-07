@@ -51,6 +51,7 @@ export const
     VAR_PAGE_HEIGHT: string = '--h-page',
     VAR_VP_HEIGHT: string = '--vp-height',
     VAR_LABEL_SCALE: string = '--label-scale',
+    VAR_BOAT_TILT: string = '--boat-tilt',
     Z_CANVAS_BG: number = 10,
     Z_BOX_TOP: number = 20,
     Z_CANVAS_FG: number = 30,

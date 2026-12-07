@@ -41,6 +41,11 @@
         cursor: default;
         border-radius: 100%;
         outline: 2px solid pink;
+        scale: 1 var(#{ $var-boat-tilt });
+
+        @include viewport(mobile) {
+            scale: 1 calc(var(#{ $var-boat-tilt }) * 1.5);
+        }
 
         &:not(.#{ $cl-boat-active }) {
             @include focus-outline;

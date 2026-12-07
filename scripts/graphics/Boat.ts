@@ -4,7 +4,7 @@ import { _DEBUG_log } from "../_debug";
 import { isTouchEvent, KEYS, toggleKeyLock } from "./Inputs";
 import { ptToScreen } from "./terrain";
 import { Splash } from './Splash';
-import { CAN_QUALITY, CLASS_BOAT_ACTIVE, CLASS_BOAT_HIDE_FOCUS, CLASS_BOAT_INACTIVE, CLASS_PAGE_DISABLE, COLOR_TEXT_L, COLOR_TEXT_SHADOW, EL_BOAT, EL_BODY, EL_PAGE_MAIN, INV_45, ISO_SCALE_LG } from '../consts';
+import { CAN_QUALITY, CLASS_BOAT_ACTIVE, CLASS_BOAT_HIDE_FOCUS, CLASS_BOAT_INACTIVE, CLASS_PAGE_DISABLE, COLOR_TEXT_L, COLOR_TEXT_SHADOW, EL_BOAT, EL_BODY, EL_PAGE_MAIN, INV_45, ISO_SCALE_LG, VAR_BOAT_TILT } from '../consts';
 import { Canvas } from './Canvas';
 import { zUnit as Z_UNIT } from './main';
 import { Cublet } from './Cublet';
@@ -478,7 +478,7 @@ export class Boat {
         if (this.allowControl) {
             const TILT = 0.75 - (horZ / 250);
             EL_BOAT.classList.toggle(CLASS_BOAT_INACTIVE, TILT <= 0);
-            EL_BOAT.style.scale = `1 ${ Math.max(-1, TILT) }`;
+            EL_BOAT.style.setProperty(VAR_BOAT_TILT, String(Math.max(-1, TILT)));
             EL_BOAT.style.left = (sx - (Boat.CAN_CENTER_LEFT * Boat.BUTTON_SCALE)) + 'px';
             EL_BOAT.style.bottom = (EL_BODY.clientHeight - sy - (Boat.CAN_CENTER_BOTTOM * Boat.BUTTON_SCALE)) + 'px';
         }
