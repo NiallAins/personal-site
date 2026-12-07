@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { log, toKebabCase } from './util.js';
-import { BASE_PROD, BASE_DEV, BASE_MAIL, UMAMI_PUBLIC_ID, UMAMI_TESTUSER, UMAMI_SRC } from './build-vars.js';
+import { BASE_PROD, BASE_DEV, BASE_MAIL, UMAMI_PUBLIC_ID, UMAMI_TESTUSER, UMAMI_SRC, MAIN_DESC } from './build-vars.js';
 
 const
     IS_PROD               = process.argv[2] === 'prod',
@@ -24,12 +24,13 @@ async function buildTemplates() {
     // Define template variables
     const TEMPLATE_VARS = {
         base: BASE_URL,
+        desc: MAIN_DESC,
         isProd: IS_PROD,
         umamiSrc: UMAMI_SRC,
         umamiId: UMAMI_PUBLIC_ID,
         umamiTestUser: UMAMI_TESTUSER,
         email: BASE_MAIL,
-        emailDisplay:  BASE_MAIL
+        emailDisplay: BASE_MAIL
             .replace('niall', 'niall&ZeroWidthSpace;')
             .replace('@', '&ZeroWidthSpace;@')
     };
