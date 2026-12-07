@@ -40,7 +40,7 @@
         z-index: $z-focus-visible;
         cursor: default;
         border-radius: 100%;
-        translate: 0 calc(100svh - var(#{ $var-page-height }));
+        translate: 0 calc(var(#{ $var-page-height }) - 100vh);
         outline: 2px solid green;
 
         &:not(.#{ $cl-boat-active }) {
