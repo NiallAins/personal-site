@@ -83,8 +83,9 @@ export class Boat {
     protected static readonly LIGHT_ACTIVE: number = 2.75;
     protected static readonly LIGHT_INACTIVE: number = 1.5;
     protected static readonly COLLECT_DIST2: number = 5 ** 2;
-    public static readonly CAN_CENTER_X = Boat.CAN_W * 0.5;
-    public static readonly CAN_CENTER_Y = Boat.CAN_CENTER_X + (Boat.CAN_W * 0.125);
+    public static readonly CAN_CENTER_LEFT = Boat.CAN_W * 0.5;
+    public static readonly CAN_CENTER_TOP = Boat.CAN_W * 0.625;
+    public static readonly CAN_CENTER_BOTTOM = Boat.CAN_W * 0.375;
     protected static readonly GUI_COLOR = COLOR_TEXT_L;
     protected static readonly GUI_COLOR_ARR = arrayFromHex(Boat.GUI_COLOR);
     protected static readonly GUI_COLOR_ARR_SUCCESS = [133, 194,  23];
@@ -409,8 +410,8 @@ export class Boat {
         can.CTX.globalAlpha = this.crashFade;
         can.drawFromCanvas(
             this.CAN,
-            sx - Boat.CAN_CENTER_X,
-            sy - Boat.CAN_CENTER_Y + ((1 - this.crashFade) * Boat.CAN_CENTER_Y * 1.5) - (horZ * 0.03)
+            sx - Boat.CAN_CENTER_LEFT,
+            sy - Boat.CAN_CENTER_TOP + ((1 - this.crashFade) * Boat.CAN_CENTER_TOP * 1.5) - (horZ * 0.03)
         );
         can.CTX.globalAlpha = 1;
 
@@ -475,11 +476,11 @@ export class Boat {
 
         // Button
         if (this.allowControl) {
-            EL_BOAT.style.left = (0.5 * Math.floor(2 * (sx - (Boat.CAN_CENTER_X * Boat.BUTTON_SCALE)))) + 'px';
-            EL_BOAT.style.top = (0.5 * Math.floor(2 * (sy - (Boat.CAN_CENTER_Y * Boat.BUTTON_SCALE) - window.scrollY))) + 'px';
             const TILT = 0.75 - (horZ / 250);
             EL_BOAT.classList.toggle(CLASS_BOAT_INACTIVE, TILT <= 0);
             EL_BOAT.style.scale = `1 ${ TILT }`;
+            EL_BOAT.style.left = (sx - (Boat.CAN_CENTER_LEFT * Boat.BUTTON_SCALE)) + 'px';
+            EL_BOAT.style.bottom = (window.innerHeight - sy - (Boat.CAN_CENTER_BOTTOM * Boat.BUTTON_SCALE) + window.scrollY) + 'px';
         }
 
         // renderSingleIso(
@@ -733,8 +734,9 @@ export class Boat {
             }
         }
 
-        this.dP.x *= fricX;
-        this.dP.y *= fricY;
+        this.dP.x *= 1 - ((1 - fricX) * dT);
+        this.dP.y *= 1 - ((1 - fricY) * dT);
+
         this.p.add(this.dP.scale(dT, true));
 
         // Angular movement

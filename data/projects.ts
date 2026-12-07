@@ -40,7 +40,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.WebAudio
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "minimal": true
                 }
             },
             {
@@ -76,7 +77,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "minimal": true
                 }
             },
             {
@@ -112,7 +114,9 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true,
+                    "minimal": true
                 }
             }
         ]
@@ -153,7 +157,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "color": "#c2e0dc",
-                    "light": true
+                    "light": true,
+                    "hideClose": true
                 }
             },
             {
@@ -274,7 +279,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.StravaAPI
                 ],
                 "appbar": {
-                    "color": "#000000"
+                    "color": "#000000",
+                    "hideClose": true
                 }
             },
             {
@@ -292,7 +298,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "color": "#222222"
+                    "color": "#222222",
+                    "hideClose": true
                 }
             },
             {
@@ -309,7 +316,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "color": "#000000"
+                    "color": "#000000",
+                    "hideClose": true
                 }
             }
         ]
@@ -334,7 +342,9 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "color": "#111111",
-                    "hideAbout": true
+                    "hideAbout": true,
+                    "hideClose": true,
+                    "minimal": true
                 }
             },
             {
@@ -369,7 +379,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "minimal": true
                 }
             },
             {
@@ -386,7 +397,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true
                 }
             }
             // {
@@ -449,7 +461,9 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true,
+                    "minimal": true
                 }
             },
             {
@@ -465,7 +479,9 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true,
+                    "minimal": true
                 }
             },
             {
@@ -482,7 +498,9 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "color": "#111111"
+                    "color": "#111111",
+                    "hideClose": true,
+                    "minimal": true
                 }
             },
             {
@@ -499,7 +517,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "color": "#333333"
+                    "color": "#333333",
+                    "hideClose": true
                 }
             },
             {
@@ -513,7 +532,10 @@ export const PROJECT_DATA: tTopicData[] = [
                 "linkCode": "https://github.com/NiallAins/universal-unit-converter",
                 "tags": [
                     ePageTag.Typescript
-                ]
+                ],
+                "appbar": {
+                    "minimal": true
+                }
             },
             {
                 "title": "PaperWon",
@@ -579,7 +601,10 @@ export const PROJECT_DATA: tTopicData[] = [
                 "linkCode": "https://github.com/NiallAins/text-wrap-sandbox",
                 "tags": [
                     ePageTag.Javascipt
-                ]
+                ],
+                "appbar": {
+                    "hideClose": true
+                }
             },
             {
                 "title": "Colour Space Compare",
@@ -596,7 +621,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true
                 }
             },
             {
@@ -613,7 +639,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "color": "#111"
+                    "color": "#111",
+                    "hideClose": true
                 }
             },
             {
@@ -631,7 +658,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "color": "#111"
+                    "color": "#111",
+                    "hideClose": true
                 }
             },
             {
@@ -648,7 +676,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "hideClose": true
                 }
             }
             // {

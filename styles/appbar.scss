@@ -14,6 +14,15 @@ body {
     margin: 0 auto;
 }
 
+.root {
+    --c-bg: #{ $c-bg-dl };
+    background-color: var(--c-bg);
+
+    &--light {
+        --c-bg: #{ $c-bg-l };
+    }
+}
+
 .appbar {
     --c-bg: #{ $c-bg-dl };
     --c-fg: #{ $c-text-l };
@@ -220,6 +229,7 @@ body {
     }
 
     &__frame {
+        background-color: #ffffff;
         width: 100vw;
         height: calc(100svh - #{ $h-header-outer });
         padding: 0;

@@ -1,8 +1,8 @@
 export const
-    BASE_DEV       = 'http://localhost:5500/dist/',
-    BASE_PROD      = 'https://nialldesign.dev/',
-    BASE_PROD_SEC  = 'https://niallains.github.io/portfolio/',
-    BASE_MAIL      = 'niallainsworth@gmail.com',
-    UMAMI_SRC      = 'https://cloud.umami.is/script.js',
-    UMAMI_ID       = '8f2f3cc5-be02-4eff-a13a-dcb89cdce7e3',
-    UMAMI_TESTUSER = 'testuser';
+    BASE_DEV        = 'http://localhost:5500/dist/',
+    BASE_PROD       = 'https://nialldesign.dev/',
+    BASE_PROD_SEC   = 'https://niallains.github.io/portfolio/',
+    BASE_MAIL       = 'niallainsworth@gmail.com',
+    UMAMI_SRC       = 'https://cloud.umami.is/script.js',
+    UMAMI_PUBLIC_ID = '8f2f3cc5-be02-4eff-a13a-dcb89cdce7e3',
+    UMAMI_TESTUSER  = 'testuser';

@@ -40,7 +40,6 @@
         z-index: $z-focus-visible;
         cursor: default;
         border-radius: 100%;
-        outline: 2px solid red;
 
         &:not(.#{ $cl-boat-active }) {
             @include focus-outline;
