@@ -117,7 +117,7 @@ export class Boat {
             [eRotation.Roll]: 0.03
         }
     };
-    protected static DDA_SV = 20;
+    protected static DDA_SV = 18;
     protected static DDA_MAX = {
         [eSurface.Sea]: 0.15,
         [eSurface.Land]: 0.075,

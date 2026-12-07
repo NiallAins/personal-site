@@ -40,12 +40,11 @@
         z-index: $z-focus-visible;
         cursor: default;
         border-radius: 100%;
-        outline: 2px solid pink;
         scale: 1 var(#{ $var-boat-tilt });
 
         @include viewport(mobile) {
-            scale: 1 calc(var(#{ $var-boat-tilt }) * 2);
-            translate: 0 50px;
+            scale: 1 calc(var(#{ $var-boat-tilt }) * 2.25);
+            translate: 0 60px;
         }
 
         &:not(.#{ $cl-boat-active }) {
@@ -60,7 +59,7 @@
 
         &.#{ $cl-boat-inactive },
         &.#{ $cl-boat-hide-focus } {
-            // opacity: 0;
+            opacity: 0;
         }
     }
 }
