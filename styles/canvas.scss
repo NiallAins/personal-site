@@ -44,7 +44,8 @@
         scale: 1 var(#{ $var-boat-tilt });
 
         @include viewport(mobile) {
-            scale: 1 calc(var(#{ $var-boat-tilt }) * 1.5);
+            scale: 1 calc(var(#{ $var-boat-tilt }) * 2);
+            translate: 0 50px;
         }
 
         &:not(.#{ $cl-boat-active }) {
