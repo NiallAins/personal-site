@@ -40,7 +40,7 @@
         z-index: $z-focus-visible;
         cursor: default;
         border-radius: 100%;
-        outline: 2px solid yellow;
+        outline: 2px solid pink;
 
         &:not(.#{ $cl-boat-active }) {
             @include focus-outline;
@@ -54,7 +54,7 @@
 
         &.#{ $cl-boat-inactive },
         &.#{ $cl-boat-hide-focus } {
-            opacity: 0;
+            // opacity: 0;
         }
     }
 }
