@@ -482,14 +482,6 @@ export class Boat {
             EL_BOAT.style.left = (sx - (Boat.CAN_CENTER_LEFT * Boat.BUTTON_SCALE)) + 'px';
             EL_BOAT.style.bottom = (window.innerHeight - sy - (Boat.CAN_CENTER_BOTTOM * Boat.BUTTON_SCALE) + window.scrollY) + 'px';
         }
-
-        // renderSingleIso(
-        //     C,
-        //     this.x,
-        //     this.y,
-        //     this.z, this.z,
-        //     ['#ff000066']
-        // );
     }
 
     public toggleControls(state: boolean) {
