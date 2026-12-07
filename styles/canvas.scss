@@ -34,14 +34,13 @@
     }
 
     &__boat {
-        position: fixed;
+        position: absolute;
         width: 100px;
         height: 100px;
         z-index: $z-focus-visible;
         cursor: default;
         border-radius: 100%;
-        translate: 0 calc(var(#{ $var-page-height }) - 100vh);
-        outline: 2px solid green;
+        outline: 2px solid yellow;
 
         &:not(.#{ $cl-boat-active }) {
             @include focus-outline;
