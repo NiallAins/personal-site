@@ -16,7 +16,7 @@ body {
     position: relative;
     margin: 0;
     font-family: $f-fam-title;
-    overflow-x: hidden;
+    overflow: hidden;
 
     &.#{ $cl-page-fouc } {
         opacity: 0;
