@@ -237,8 +237,11 @@
         }   
 
         &__close {
-            position: static;
-            margin: 3rem auto 0;
+            &,
+            &.#{ $cl-initial-visit } {
+                position: static;
+                margin: 3rem auto 0;
+            }
         }
     }
 }
