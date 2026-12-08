@@ -11,9 +11,17 @@ $cv-f-sub-head: 1rem;
 $cv-f-sub-sub-head: 0.6875rem;
 $cv-f-body: 0.875rem;
 
-$cv-c-primary: #4ebed4;
-$cv-c-font: #f0f0f0;
-$cv-c-bg: #21232d;
+$cv-c-screen-primary: #4ebed4;
+$cv-c-screen-font: #f0f0f0;
+$cv-c-screen-bg: #21232d;
+
+$cv-c-print-primary: #234fa1;
+$cv-c-print-font: #000000;
+$cv-c-print-bg: #ffffff;
+
+$cv-c-primary: var(--cv-c-primary);
+$cv-c-font: var(--cv-c-font);
+$cv-c-bg: var(--cv-c-bg);
 
 $cv-max: 65rem;
 
@@ -23,14 +31,17 @@ $cv-bp-sm: '(max-width: 40rem)';
 .experience {
     padding-bottom: 4rem;
 
-    &__print {
+    &__export {
+        display: flex;
+        gap: 2rem;
+        justify-content: end;
         max-width: $cv-max;
         margin: 0 auto;
-        text-align: right;
         
         &-button {
             @include body-title;
             @include button-underline;
+            background: $c-bg-dl;
             
             position: relative;
             z-index: $z-page-close + 1;
@@ -62,6 +73,11 @@ $cv-bp-sm: '(max-width: 40rem)';
 .cv {
     $cv-page-pad-v: 3.5rem;
     $cv-page-pad-h: 3rem;
+
+    --cv-c-primary: #{ $cv-c-screen-primary };
+    --cv-c-font: #{ $cv-c-screen-font };
+    --cv-c-bg: #{ $cv-c-screen-bg };
+    --cv-c-thin: 200;
 
     width: calc(100% - #{ $cv-page-pad-h * 4 });
     max-width: $cv-max - 6rem;
@@ -190,7 +206,7 @@ $cv-bp-sm: '(max-width: 40rem)';
             line-height: 0.875;
             
             &--thin {
-                font-weight: 100;
+                font-weight: var(--c-f-thin);
             }
         }
         
@@ -213,7 +229,7 @@ $cv-bp-sm: '(max-width: 40rem)';
             &-link {
                 position: relative;
                 padding-left: 1rem;
-                font-weight: 300;
+                font-weight: var(--c-f-thin);
 
                 &-icon {
                     position: absolute;
@@ -298,7 +314,7 @@ $cv-bp-sm: '(max-width: 40rem)';
 
             th {
                 text-align: right;
-                font-weight: bold;
+                font-weight: 600;
                 font-family: $cv-f-secondary;
                 
                 @include viewport(sm) {
@@ -394,14 +410,12 @@ $cv-bp-sm: '(max-width: 40rem)';
     }
 
     html:has(.experience:not(.#{ $cl-page-inactive })) {
-        width: 100%;
-        height: 100%;
-        background: $cv-c-bg;
-        print-color-adjust: exact !important;
-
         &, body {
             width: 210mm !important;
-            height: 297mm !important;
+            height: 100%;
+            max-height: 297mm !important;
+            background-color: $cv-c-screen-bg;
+            print-color-adjust: exact !important;
         }
 
         #page_main {
@@ -427,32 +441,48 @@ $cv-bp-sm: '(max-width: 40rem)';
             margin: 0;
         }
 
-        .cv {
-            margin: 0 auto;
-            zoom: 1.125;
-
-            &__section {
-                margin-top: -0.5rem;
-            }
-        }
-
         .experience {
             position: relative;
             display: block;
             height: auto;
-
-            zoom: 75%;
             print-color-adjust: exact !important;
 
             &__close,
-            &__print {
+            &__export {
                 display: none;
             }
         }
 
         .cv {
+            grid-template-columns: auto 16rem;
+            width: unset;
             min-height: calc(100% - 4rem);
-            padding: 3rem 2rem 1rem;
+            padding: 2rem;
+            margin: 0 auto;
+            zoom: 0.875;
+
+            --cv-c-primary: #{ $cv-c-print-primary };
+            --cv-c-font: #{ $cv-c-print-font };
+            --cv-c-bg: #{ $cv-c-print-bg };
+            --cv-f-thin: 400;
+
+            &__header-links {
+                width: 20rem;
+                row-gap: 0.375rem;
+
+                &-link-icon {
+                    translate: 0 0.125rem;
+                }
+            }
+
+            &__section {
+                margin-top: -0.5rem;
+
+                &-subhead-subtitle {
+                    font-weight: 600;
+                    font-size: 12px;
+                }
+            }
         }
     }
 }
