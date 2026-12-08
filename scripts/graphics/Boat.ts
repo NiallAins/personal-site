@@ -11,6 +11,7 @@ import { Cublet } from './Cublet';
 import { eBoatEnd, eKey } from '../types';
 import { arrayFromHex, arrayToColor, easeArray } from '../util';
 import { trackBoatCublet, trackBoatEnd, trackBoatFlip, trackBoatStarted } from '../analytics';
+import { StructDefinition } from 'three/examples/jsm/transpiler/AST.js';
 
 enum eSurface {
     Sea,
@@ -166,13 +167,19 @@ export class Boat {
         fade: 0,
         timer: 1,
         successFade: 0,
-        controlsComplete: false,
+        controlsMoveIntroComplete: false,
         controls: {
             [eKey.ArrowLeft]: 1,
             [eKey.ArrowRight]: 1,
             [eKey.ArrowDown]: 1,
-            [eKey.ArrowUp]: 1,
-            [eKey.Space]: 1
+            [eKey.ArrowUp]: 1
+        },
+        controlsIntroComplete: false,
+        controlsAir: {
+            [eKey.ArrowLeft]: 1,
+            [eKey.ArrowRight]: 1,
+            [eKey.ArrowDown]: 1,
+            [eKey.ArrowUp]: 1
         }
     };
 
@@ -271,7 +278,7 @@ export class Boat {
         this.fA = new Vec();
 
         // GUI controls fade
-        if (!this.GUI.controlsComplete) {
+        if (!this.GUI.controlsIntroComplete) {
             this._updateShowControls();
         }
 
@@ -286,7 +293,7 @@ export class Boat {
             this.GUI.successFade -= FADE * 0.3;
         }
         if (this.GUI.fade && !this.winState) {
-            if (this.GUI.controlsComplete) {
+            if (this.GUI.controlsIntroComplete) {
                 this.GUI.timer -= 0.001 * dT;
                 if (this.GUI.timer <= 0) {
                     if (this.crashFade === 1) {
@@ -296,18 +303,26 @@ export class Boat {
                     this.hasControl = false;
                     this.GUI.timer = 0;
                 }
-            } else {
-                for (let c in this.GUI.controls) {
-                    if (this.GUI.controls[c as eKey] < 1) {
-                        this.GUI.controls[c as eKey] -= FADE;
+            } else if (this.GUI.controlsMoveIntroComplete) {
+                for (let c in this.GUI.controlsAir) {
+                    if (this.GUI.controlsAir[c as keyof typeof this.GUI.controlsAir] < 1) {
+                        this.GUI.controlsAir[c as keyof typeof this.GUI.controlsAir] -= FADE;
                     }
                 }
-
-                if (Object.entries(this.GUI.controls).every(([c, v]) => v <= 0 || c === eKey.ArrowDown)) {
+                if (Object.entries(this.GUI.controlsAir).every(([_, v]) => v <= 0)) {
                     trackBoatStarted();
-                    this.GUI.controlsComplete = true;
+                    this.GUI.controlsIntroComplete = true;
                     this.GUI.fade = 0.01;
                     this.GUI.timer = 1;
+                }
+            } else {
+                for (let c in this.GUI.controls) {
+                    if (this.GUI.controls[c as keyof typeof this.GUI.controls] < 1) {
+                        this.GUI.controls[c as keyof typeof this.GUI.controls] -= FADE;
+                    }
+                }
+                if (Object.entries(this.GUI.controls).every(([key, v]) => v <= 0 || key === eKey.ArrowDown)) {
+                    this.GUI.controlsMoveIntroComplete = true;
                 }
             }
         }
@@ -321,7 +336,7 @@ export class Boat {
         }
 
         // Dragging cublets
-        if (this.GUI.controlsComplete && this.alti < 2 && !this.winState) {
+        if (this.GUI.controlsIntroComplete && this.alti < 2 && !this.winState) {
             Cublet.CUBLETS
                 .filter(c => !c.caught)
                 .forEach(c => {
@@ -425,7 +440,7 @@ export class Boat {
             C.save();
             C.translate(sx + KEY_W * 3, sy - KEY_W * 2);
 
-            if (this.GUI.controlsComplete) {
+            if (this.GUI.controlsIntroComplete) {
                 C.globalAlpha = FADE;
                 C.lineWidth = KEY_W * 0.5;
                 C.strokeStyle = arrayToColor(
@@ -446,29 +461,56 @@ export class Boat {
             } else {
                 C.fillStyle = Boat.GUI_COLOR;
 
-                if (this.GUI.controls.space > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.space;
-                    C.fillRect(0, 0, 4 * KEY_W + 3 * KEY_S, KEY_W);
-                }
+                if (this.GUI.controlsMoveIntroComplete) {
+                    const
+                        KEY_DBL_W = KEY_W * 0.25,
+                        KEY_DBL_S = KEY_W * 0.125;
+                        
+                    C.globalAlpha = FADE;
+                    C.fillRect(KEY_DBL_W + KEY_DBL_S, 0, 4 * KEY_W + 3 * KEY_S, KEY_W);
 
-                C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S * 2));
-                if (this.GUI.controls.left > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.left;
-                    C.fillRect(0, 0, KEY_W, KEY_W);
-                }
-                if (this.GUI.controls.down > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.down
-                    C.fillRect(KEY_W + KEY_S, 0, KEY_W, KEY_W);
-                }
-                if (this.GUI.controls.right > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.right
-                    C.fillRect((KEY_W + KEY_S) * 2, 0, KEY_W, KEY_W);
-                }
-
-                C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S));
-                if (this.GUI.controls.up > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.up;
-                    C.fillRect(0, 0, KEY_W, KEY_W);
+                    C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S * 2));
+                    if (this.GUI.controlsAir[eKey.ArrowLeft] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controlsAir[eKey.ArrowLeft];
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                        C.fillRect((KEY_DBL_W + KEY_DBL_S) * -1, (KEY_DBL_W + KEY_DBL_S) * -1, KEY_DBL_W, KEY_W);
+                        C.fillRect(KEY_DBL_S * -1, (KEY_DBL_W + KEY_DBL_S) * -1, KEY_W - KEY_DBL_W, KEY_DBL_W);
+                    }
+                    if (this.GUI.controlsAir[eKey.ArrowDown] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controlsAir[eKey.ArrowDown];
+                        C.fillRect(KEY_W + KEY_S, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controlsAir[eKey.ArrowRight] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controlsAir[eKey.ArrowRight];
+                        C.fillRect((KEY_W + KEY_S) * 2, (KEY_DBL_W + KEY_DBL_S) * -1, KEY_DBL_W, KEY_W);
+                        C.fillRect(((KEY_W + KEY_S) * 2) + KEY_DBL_W, (KEY_DBL_W + KEY_DBL_S) * -1, KEY_W - KEY_DBL_W, KEY_DBL_W);
+                        C.fillRect(((KEY_W + KEY_S) * 2) + KEY_DBL_W + KEY_DBL_S, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controlsAir[eKey.ArrowUp] > 0) {
+                        C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S));
+                        C.globalAlpha = FADE * this.GUI.controlsAir[eKey.ArrowUp];
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                    }
+                } else {
+                    C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S * 2));
+                    if (this.GUI.controls[eKey.ArrowLeft] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls[eKey.ArrowLeft];
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controls[eKey.ArrowDown] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls[eKey.ArrowDown]
+                        C.fillRect(KEY_W + KEY_S, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controls[eKey.ArrowRight] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls[eKey.ArrowRight];
+                        C.fillRect((KEY_W + KEY_S) * 2, 0, KEY_W, KEY_W);
+                    }
+                    
+                    C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S));
+                    if (this.GUI.controls[eKey.ArrowUp] > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls[eKey.ArrowUp];
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                    }
                 }
             }
             C.restore();
@@ -487,7 +529,7 @@ export class Boat {
     public toggleControls(state: boolean) {
         this.LIGHT.intensity = state ? Boat.LIGHT_ACTIVE : Boat.LIGHT_INACTIVE;
         this.hasControl = state;
-        if (!this.GUI.controlsComplete) {
+        if (!this.GUI.controlsIntroComplete) {
             if (!state && this.GUI.fade > 0) {
                 this.GUI.fade = -0.01;
             } else if (state && this.GUI.fade < 0) {
@@ -896,9 +938,28 @@ export class Boat {
     }
 
     private _updateShowControls() {
-        Object
-            .entries(this.GUI.controls)
-            .filter((([key, fade]) => fade === 1 && KEYS[key as eKey].down))
-            .forEach(([key]) => this.GUI.controls[key as eKey] -= 0.1);
+        if (this.GUI.controlsMoveIntroComplete) {
+            if (this.surface === eSurface.Air) {
+                if (
+                    this.GUI.controlsAir[eKey.ArrowLeft] === 1 &&
+                    (KEYS[eKey.ArrowLeft].downDouble || KEYS[eKey.ArrowRight].downDouble)
+                ) {
+                    this.GUI.controlsAir[eKey.ArrowLeft] -= 0.1;
+                    this.GUI.controlsAir[eKey.ArrowRight] -= 0.1;
+                }
+                if (
+                    this.GUI.controlsAir[eKey.ArrowUp] === 1 &&
+                    (KEYS[eKey.ArrowUp].down || KEYS[eKey.ArrowDown].down)
+                ) {
+                    this.GUI.controlsAir[eKey.ArrowUp] -= 0.1;
+                    this.GUI.controlsAir[eKey.ArrowDown] -= 0.1;
+                }
+            }
+        } else {
+            Object
+                .entries(this.GUI.controls)
+                .filter((([key, fade]) => fade === 1 && KEYS[key as eKey].down))
+                .forEach(([key]) => this.GUI.controls[key as keyof typeof this.GUI.controls] -= 0.1);
+        }
     }
 }
