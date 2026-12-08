@@ -19,6 +19,7 @@ $breakpoints: (
 );
 @mixin viewport($from, $to: null) {
     $dir: iif(index(#{ $from }#{ $to }, 'h-'), 'height', 'width');
+    $screen: iif($from == 'mobile' or $to == 'xs' or $to == 'sm', 'screen', 'all');
     
     @if ($from == 'mobile') {
         $from: 0;
@@ -36,16 +37,16 @@ $breakpoints: (
     }
 
     @if ($to == null) {
-        @media (min-#{ $dir }: $from) {
+        @media #{ $screen } and (min-#{ $dir }: $from) {
             @content;
         }
     } @else {
         @if ($from == 0) {
-            @media (max-#{ $dir }: calc(#{ $to } - 1px)) {
+            @media #{ $screen } and (max-#{ $dir }: calc(#{ $to } - 1px)) {
                 @content;
             }
         } @else {
-            @media (min-#{ $dir }: $from) and (max-#{ $dir }: calc(#{ $to } - 1px)) {
+            @media #{ $screen } and (min-#{ $dir }: $from) and (max-#{ $dir }: calc(#{ $to } - 1px)) {
                 @content;
             }
         }

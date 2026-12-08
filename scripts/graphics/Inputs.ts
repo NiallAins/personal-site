@@ -107,7 +107,5 @@ export function toggleInputListeners(
     });
 }
 export function isTouchEvent(e: PointerEvent): boolean {
-    return e.pointerType
-        ? e.pointerType !== 'mouse'
-        : window.innerWidth < BREAKPOINT_MOBILE;
+    return e.pointerType !== 'mouse' || window.innerWidth < BREAKPOINT_MOBILE;
 }
