@@ -229,13 +229,13 @@ body {
     }
 
     &__frame {
-        background-color: #ffffff;
         width: 100vw;
         height: calc(100svh - #{ $h-header-outer });
         padding: 0;
         border: none;
         margin: 0;
         transition: height $dur-sh;
+        overscroll-behavior: none;
     }
 
     &.#{ $cl-page-closing } + &__frame {
