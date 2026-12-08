@@ -37,8 +37,8 @@ const
         [ePages.Project]: EL_PAGE_PROJECT
     },
     TOPIC_PAGES_CONTENT: HTMLElement[] = [],
-    TOPIC_PAGES_LABELS: HTMLElement[][] = [],
-    TOPIC_PAGES_IMAGES: { el: HTMLDivElement, url: string }[][] = [];
+    TOPIC_PAGES_IMAGES: { el: HTMLDivElement, url: string }[][] = [],
+    BLOCK_LABELS: HTMLElement[][] = [];
 
 export const
     EL_TOPIC_BUTTONS: HTMLButtonElement[] = [];
@@ -61,6 +61,11 @@ export function isMainOpen() {
 }
 
 export function initPages() {
+    // Contact page
+    BLOCK_LABELS.push(Array.from(
+        EL_PAGE_CONTACT.querySelectorAll('.block-layout__item-label-content')
+    ) as HTMLElement[]);
+
     // Topic pages
     PROJECT_DATA
         .forEach((topic, ti) => {
@@ -113,8 +118,8 @@ export function initPages() {
                 </div>
             `;
 
+            BLOCK_LABELS.push(PROJECT_BLOCKS.map(p => p[2]));
             TOPIC_PAGES_CONTENT.push(TOPIC_PAGE[0]);
-            TOPIC_PAGES_LABELS.push(PROJECT_BLOCKS.map(p => p[2]));
             TOPIC_PAGES_IMAGES.push(
                 PROJECT_BLOCKS.map((b, bi) => ({
                     el: b[1] as HTMLDivElement,
@@ -146,8 +151,9 @@ export function resize(pageHeight: number, viewportSm: boolean) {
     sectionHeight = pageHeight * (HEIGHT_MAIN_SECTION + (viewportSm ? HEIGHT_MAIN_SECTION_GAP_VS : HEIGHT_MAIN_SECTION_GAP_VL));
     sectionHeightOffset = pageHeight * (viewportSm ? 1.125 : 0.9);
 
-    TOPIC_PAGES_LABELS.forEach(t => t.forEach(p => p.style.removeProperty(VAR_LABEL_SCALE)));
+    BLOCK_LABELS.forEach(t => t.forEach(p => p.style.removeProperty(VAR_LABEL_SCALE)));
 
+    setLabelSizes(-1);
     if (currentOpenPage === ePages.Topic) {
         setLabelSizes(currentOpenTopic);
     }
@@ -435,12 +441,13 @@ function setUrl(title: string, isInitial: boolean) {
 
 // Shrink project labels to fit
 function setLabelSizes(topicIndex: number) {
-    const FIRST_BLOCK_SCALE = parseFloat(TOPIC_PAGES_LABELS[topicIndex][0].style.getPropertyValue(VAR_LABEL_SCALE));
+    topicIndex += 1;
+    const FIRST_BLOCK_SCALE = parseFloat(BLOCK_LABELS[topicIndex][0].style.getPropertyValue(VAR_LABEL_SCALE));
 
     // Scale labels if not already
     if (!FIRST_BLOCK_SCALE) {
         setTimeout(() => {
-            TOPIC_PAGES_LABELS[topicIndex].forEach(label => {
+            BLOCK_LABELS[topicIndex].forEach(label => {
                 const
                     PARENT = label.parentElement as HTMLElement,
                     CHILD = label;
