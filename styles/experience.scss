@@ -248,6 +248,7 @@ $cv-bp-sm: '(max-width: 40rem)';
         }
         
         &-subhead-subtitle {
+            display: block;
             margin: 0;
             font-size: $cv-f-sub-sub-head;
             font-family: $cv-f-secondary;

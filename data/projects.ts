@@ -8,9 +8,9 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "TinyTone",
                 "year": 2025,
                 "desc": [
-                    "TinyTone is a web app and small library built on JavaScript's Web Audio API. The app allows you to create audio tones by combining audio textures, envelopes, and effects, then export them to use in your projects along with a library to control them.",
-                    "I created TinyTone so I could have a dynamic audio library to create effects for other projects &#x2014; as well as an excuse to dive into modular synths and audio production.",
-                    "The app has a complex node-and-plug interface implemented in HTML Canvas, as well as several custom range input components to allow user input across each effects module."
+                    "TinyTone is a web app and small library built on JavaScript's Web Audio API. The app allows you to create audio tones by combining textures, envelopes, and effects &#x2014; then export them to use in your projects along with a library to control them.",
+                    "I created TinyTone to have a dynamic audio library that I could use to create effects for other projects, as well as an excuse to dive into modular synths and audio production.",
+                    "The app has a complex node-and-plug interface implemented in HTML Canvas, as well as several custom input components used across each effects module."
                 ],
                 "linkLive": "https://niallains.github.io/tinytone",
                 "linkCode": "https://github.com/niallains/tinytone",
@@ -29,9 +29,9 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "Every Chord",
                 "year": 2023,
                 "desc": [
-                    "Every Chord is an app for exploring musical chords and chord voicings. Chords can either be generated from a scale, or input as text &#x2014; a heuristics algorithm will then find the best fingerings available based on the instrument and tuning system provided.",
-                    "Chord sheets can also be generated, saved, and printed off.",
-                    "This project slowly evolved from several other algorithms and visualisations I had created while studying chords and music theory. I was also able to use my project <b><i>TinyTone</i></b> to create WebAudio playback sounds. The codebase remains a Frankenstein mash up of these pieces, but stumbles along for now."
+                    "Every Chord is an app for exploring musical chords and chord voicings. Chords can either be generated from a scale, or input directly &#x2014; a heuristics algorithm will then find the best fingerings available based on the instrument and tuning provided.",
+                    "Chord sheets can then be generated, saved, and printed off.",
+                    "This project slowly evolved from several other algorithms and visualisations I had created while learning about chords and harmony. I was also able to use my project <b><i>TinyTone</i></b> to create WebAudio playback sounds. The codebase remains a Frankenstein mash up of these pieces, but stumbles along for now."
                 ],
                 "linkLive": "https://niallains.github.io/every-chord",
                 "linkCode": "https://github.com/NiallAins/every-chord",
@@ -49,8 +49,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "year": 2021,
                 "desc": [
                     "Clever Keys is an interactive education website, created to accompany the Clever Keys children's music books.",
-                    "I designed this site to align with the colours and style of the books' covers &#x2014; as designed by their author Kayleigh Hennessy.",
-                    "The site is made using VueJs, with PHP in the backend. The site contains an integrated Stripe storefront, animated sections based on pages from the book, and an interactive piano to play along with lessons."
+                    "I created the design of this site to match the design of the books &#x2014; as designed by their author Kayleigh Hennessy.",
+                    "The site is made using VueJs, with PHP in the backend. The site has an integrated Stripe storefront, animations based on pages from the book, and an interactive piano to play along with lessons."
                 ],
                 "linkLive": "https://niallains.github.io/cleverkeys-demo/dist",
                 "linkCode": "https://github.com/NiallAins/cleverkeys-demo",
@@ -69,7 +69,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "desc": [
                     "TinWhistler translates standard ABC music notation into whistle and flute specific notation.",
                     "I designed this app to help both beginner music students, and music teachers.",
-                    "The app can translate any tune notated in the ABC standard, and transpose for any key of whistle or flute."
+                    "The app can translate any tune notated in the ABC format and transpose for any key of whistle or flute."
                 ],
                 "linkLive": "https://niallains.github.io/tin-whistler",
                 "linkCode": "https://github.com/NiallAins/tin-whistler",
@@ -85,8 +85,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "Musical scale generator",
                 "year": 2025,
                 "desc": [
-                    "I created this Musical Scale Generator as a visual explaination for how musical scales are derived. The app allows you to change the initial parameters of the standard western scale to show how this creates new scales.",
-                    "This app also contains a playable piano which changes layout to match the scales you create."
+                    "I created Musical Scale Generator as a visual explaination for how musical scales are derived. The app allows you to change the initial parameters of the standard western scale to show how this creates new scales.",
+                    "This app has a playable piano which changes layout to match the scales you create."
                 ],
                 "linkLive": "https://niallains.github.io/generate-scales",
                 "linkCode": "https://github.com/NiallAins/generate-scales",
@@ -103,9 +103,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "The Gibberish Poet",
                 "year": 2025,
                 "desc": [
-                    "A Gibberish poet writes poems in Gibberish ... or are they?",
-                    "I created this as an experiment with randomness and Zipfian distribution. The app generates random words &#x2014; but in a cadence and distribution that matches natural language. This gives the illusion that the poems are understandable if you were to just study them for long enough.",
-                    "The words of each poem are all pronounceable, allowing you to read each poem aloud, feeling rhythim and punctuation devoid of any literal meaning.",
+                    "A Gibberish poet writes poems in Gibberish... or are they?",
+                    "I created this as an experiment with randomness and Zipfian distribution. The app generates random words but in a cadence and distribution that matches natural language, giving the illusion that they are understandable if you were to just study them long enough. You can read each poem aloud to feel rhythim and punctuation devoid of any literal meaning.",
                     "Each poem is generated with a seed that can be used to recreate or share."
                 ],
                 "linkLive": "https://niallains.github.io/gibberish-poet",
@@ -130,7 +129,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "desc": [
                     "JohnnyCigarette.ie is a portfolio website made for the Irish animator known as Johnny Cigarette.",
                     "I used a minimalistic design for this project, keeping the focus on the work being showcased.",
-                    "The project is built using VueJs with content pulled from a JSON file updated by the artist. I created a video component which can generate YouTube or Vimeo players when URLs are detected in the JSON."
+                    "The project is built using VueJs with content pulled from a JSON file updated by the artist. I created a video component which can generate YouTube or Vimeo players when URLs are detected."
                 ],
                 "linkLive": "https://johnnycigarette.ie",
                 "linkCode": "https://github.com/NiallAins/Johnny-Cigarette",
@@ -166,7 +165,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "year": 2022,
                 "desc": [
                     "My Tartan Generator generates genuine tartan cloth patterns from CSS backgrounds",
-                    "A string can be used as a random number seed, allowing the creation of a unique tartan for any name.",
+                    "A string can be used as a random number seed, creating a unique tartan for any name.",
                     "Created for St. Andrew's day."
                 ],
                 "linkLive": "https://niallains.github.io/tartan-generator",
@@ -180,7 +179,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "year": 2019,
                 "desc": [
                     "Name This Colour is a visualisation of the RGB colour space, showing a point for each of 1,500 named colours.",
-                    "Search for an RGB, HEX, or colour name within the cube and then find its closest matching colours."
+                    "Search for an RGB, HEX, or colour name within the cube and then find its closest matching colours.",
+                    "Based on a database of 1,500 specific colour names scraped from the internet."
                 ],
                 "linkLive": "https://niallains.github.io/NameThisColour",
                 "linkCode": "https://github.com/NiallAins/NameThisColour",
@@ -252,7 +252,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "desc": [
                     "The Carnegie Hall chart was created in 1941 by E.J. Quimby. As the original only exists online in very low quality, hard to read images &#x2014; I decided to recreate it in vector form.",
                     "I kept the original layout of the chart, while adding some additional information and redesigning elements to improve readability. As it is built with HTML, values can be copied directly from the chart.",
-                    "The chart is designed to be printed out as an A2 wall chart, but can also be viewed online as a vector graphic, or downloaded as a PNG"
+                    "The chart can also be printed out as an A2 wall chart or downloaded as a PNG."
                 ],
                 "linkLive": "https://niallains.github.io/carnegie-hall-chart",
                 "linkCode": "https://github.com/NiallAins/carnegie-hall-chart",
@@ -268,7 +268,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "year": 2023,
                 "desc": [
                     "A collection of some data visualisation experiments based on data from the Strava API.",
-                    "I've logging about 1,000 runs, swims, and cycles on Strava and after all that effort I wanted to create some kind of visualisation that could sum up of the years of training.",
+                    "After logging about 1,000 runs, swims, and cycles on the app I wanted to create some kind of visualisation that could sum up of the years of training.",
                     "My best attempts are included here &#x2014; with the option to load data in from your own Strava profile."
                 ],
                 "linkLive": "https://niallains.github.io/chart-your-strava",
@@ -287,9 +287,9 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "English Football Chart",
                 "year": 2024,
                 "desc": [
-                    "This chart shows the movement of all 172 clubs who have taken part in the 5 national English football leagues, since the establishment of the Premier League in 1992",
-                    "Clubs are coloured according to their ranking at the end of that first season, to show how this ranking has shuffled throughout the years. Any club can be highlighted to show its paths more clearly.",
-                    "This chart is one of several I have made which attempt to display large amounts of dense information in some sort of interesting way. This entry is definitely one of the more indulgently maximalist."
+                    "This chart shows the movement of all 172 clubs who have taken part in the 5 national English football leagues, since the establishment of the Premier League in 1992.",
+                    "Clubs are coloured according to their initial ranking to show how this has shuffled throughout the years. Any club can be highlighted to show its path more clearly.",
+                    "This chart is one of several I have made which attempt to display large amounts of dense information in some sort of interesting way. This entry is definitely one of the more maximalist."
                 ],
                 "linkLive": "https://niallains.github.io/english-club-football-chart",
                 "linkCode": "https://github.com/NiallAins/english-club-football-chart",
@@ -306,7 +306,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "Voting Charts",
                 "year": 2024,
                 "desc": [
-                    "I created these charts during the 2024 Irish MEP elections, with the goal of visualising how the Single Transferable Voting system in Ireland works.",
+                    "I created these charts during the 2024 Irish MEP elections, with the goal of visualising how the Single Transferable Voting system works in Ireland",
                     "The charts display each candidate, along with their approximate political alignment &#x2014; then shows how the votes of each eliminated candidate are distributed."
                 ],
                 "linkLive": "https://niallains.github.io/mep-election-charts",
@@ -371,7 +371,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "desc": [
                     "An app to create and share crosswords.",
                     "CrossCreator is integration with external tools that help with writing clues, and finding words to fill out your grid.",
-                    "Full crosswords can be encoded in a URL, so that puzzles can be shared, or printed out."
+                    "Full crosswords can be encoded in a URL so that puzzles can be shared or printed out."
                 ],
                 "linkLive": "https://niallains.github.io/CrossCreator",
                 "linkCode": "https://github.com/NiallAins/CrossCreator",
@@ -432,7 +432,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "desc": [
                     "An app for calculating running distances, times, and paces &#x2014; in both metric and miles.",
                     "I built this for my own use, as every other pace calculator on the internet is shite.",
-                    "The app is designed to have maximum functionality, with minimum bulk, and can be installed as an app."
+                    "The app is designed to have maximum functionality, with minimum bulk, and can be installed as a mobile app."
                 ],
                 "linkLive": "https://pacer.nialldesign.dev/",
                 "linkCode": "https://github.com/NiallAins/running-pace-calculator",
@@ -526,7 +526,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "year": 2025,
                 "desc": [
                     "100 litres is equal to one cubic meter &#x2014; but how many litres are in an A4 sheet of paper, or a fortnight? The Universal Unit Converter attempts to answer these age old questions, with the ability to convert between almost 500 unit types.",
-                    "Built as the frontend to a large spreadsheet of interesting units I had been curating, this app finally allowed me to start introducing terms such as Gigadessertspoons, and Megafoolscap into casual conversation."
+                    "Built as the frontend to a large spreadsheet of interesting units I had been curating, this app allowed me to finally I start introducing terms such as Gigadessertspoons and Megafoolscap into casual conversation."
                 ],
                 "linkLive": "https://niallains.github.io/universal-unit-converter",
                 "linkCode": "https://github.com/NiallAins/universal-unit-converter",
@@ -541,9 +541,9 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "PaperWon",
                 "year": 2020,
                 "desc": [
-                    "PaperWon was a proof of concept site created to explore tools and resources for helping Irish maths students.",
+                    "PaperWon was a proof of concept site I created to explore tools and resources for helping Irish maths students.",
                     "I created this project at the height of the pandemic, when schools were turning to online learning. I wanted to create resources targeted at visual and tactile learners, communicating abstract ideas though animation and interactivity.",
-                    "The site and its component are built with VueJs, and source data and questions from real state examination papers and curricula."
+                    "The site and its component are built with VueJs, and sources data and questions from real state examination papers and curricula."
                 ],
                 "linkLive": "https://niallains.github.io/PaperWon/dist",
                 "linkCode": "https://github.com/niallAins/PaperWon/tree/master",
@@ -610,7 +610,7 @@ export const PROJECT_DATA: tTopicData[] = [
                 "title": "Colour Space Compare",
                 "year": 2024,
                 "desc": [
-                    "Every colour exists in a 3D space, and so many gamuts to choose from!",
+                    "Every colour exists in a 3D space &#x2014; and so many gamuts to choose from!",
                     "I decided to make this small app after the introduction of the CSS color() function, and its updated support for HD, printing, and non-sRGB spaces.",
                     "The app allows you to select four colour spaces, visualised as 3D cubes, and then move around in one to see the relative movements across the others."
                 ],
