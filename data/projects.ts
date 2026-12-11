@@ -205,7 +205,12 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt,
                     ePageTag.Canvas,
                     ePageTag.CameraAPI
-                ]
+                ],
+                "appbar": {
+                    "color": "#111111",
+                    "minimal": true,
+                    "hideAbout": true
+                }
             },
             {
                 "title": "NiallDesign.Dev",

@@ -16,7 +16,7 @@ const
     PATH_FROM_APPBAR_HTML = 'templates/appbar.html',
     PATH_FROM_APPBAR_JS   = 'dist/appbar-script.js',
     PATH_TO_APPBAR_PAGE   = PATH_DIST + '/{{ titleKebab }}/index.html',
-    PATH_TO_APPBAR_SCRIPT = PATH_DIST + '/{{ titleKebab }}/script.js';
+    PATH_TO_APPBAR_SCRIPT = PATH_DIST + '/{{ titleKebab }}/appbar.js';
 
 log(`Generating ${ IS_PROD ? 'production ' : ''}templates`);
 
