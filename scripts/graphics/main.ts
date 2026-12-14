@@ -3,9 +3,10 @@ import {
     ISO_SCALE_LG, ISO_SCALE_SM,
     X_UNIT_SCALE, Y_UNIT_SCALE, Z_UNIT_SCALE, ROW_HEIGHT_SCALE,
     LABEL_DEPRESS_Z_SCALE, LABEL_LETTER_HEIGHT, LABEL_LINE_HEIGHT, LABEL_Z_SCALE,
-    DURATION_TOPIC_CUBLET_UP,
-    DURATION_TOPIC_CUBLET_DOWN,
+    DURATION_TOPIC_CUBLET_UP, DURATION_TOPIC_CUBLET_DOWN,
     EL_BODY, CLASS_PAGE_INTRO,
+    CLASS_PAGE_POST_INTRO,
+    DURATION_POST_INTRO,
 } from "../consts";
 import { Canvas } from "./Canvas";
 import { Splash } from "./Splash";
@@ -172,6 +173,10 @@ function animate(t: number = 0, dT: number = 1) {
         if (INTRO_ANI.value > 0.75) {
             delayForIntro = false;
             EL_BODY.classList.remove(CLASS_PAGE_INTRO);
+            setTimeout(
+                () => EL_BODY.classList.remove(CLASS_PAGE_POST_INTRO),
+                DURATION_POST_INTRO
+            )
         }
     }
 
@@ -191,7 +196,7 @@ function animate(t: number = 0, dT: number = 1) {
 //
 
 export function triggerIntro() {
-    EL_BODY.classList.add(CLASS_PAGE_INTRO);
+    EL_BODY.classList.add(CLASS_PAGE_INTRO, CLASS_PAGE_POST_INTRO);
     delayForIntro = true;
     INTRO_ANI.play(eEaseState.Forward, true);
 }

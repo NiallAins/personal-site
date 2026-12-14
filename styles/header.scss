@@ -8,9 +8,13 @@
     align-items: center;
     height: calc(to-vh(1 - $h-min-sea) - $w-page-pad);
     padding-top: to-vh($h-min-sea);
-    transition:
-        translate $dur-page-open,
-        opacity $dur-page-open;
+    transition-property: translate, opacity;
+    transition-duration: $dur-page-open;
+    transition-timing-function: ease;
+
+    .#{ $cl-page-post-intro } & {
+        transition-duration: $dur-post-intro;
+    }
 
     .#{ $cl-page-intro } & {
         translate: 0 25svh;

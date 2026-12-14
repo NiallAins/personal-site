@@ -253,7 +253,12 @@ export class Ease {
             callback
         };
         this._eventListeners.push(LISTENER);
-        return () => this._eventListeners.splice(this._eventListeners.indexOf(LISTENER), 1);
+        return () => {
+            const INDEX = this._eventListeners.indexOf(LISTENER);
+            if (INDEX !== -1) {
+                this._eventListeners.splice(INDEX, 1);
+            }
+        };
     }
 
     public map(from: number, to: number = 0, float: boolean = false) {

@@ -23,6 +23,9 @@ body {
     }
 
     &.#{ $cl-page-intro } {
+        height: 100vh;
+        overflow: hidden;
+
         section:not(.page--main),
         .boat,
         .topics {

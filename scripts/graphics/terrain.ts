@@ -9,7 +9,8 @@ import {
     WIDTH_PAGE_BG_MAX,
     Y_UNIT_SCALE, X_UNIT_SCALE,
     HEIGHT_MAIN_SECTION_BOAT_VS,
-    BOAT_SECTION_SV
+    BOAT_SECTION_SV,
+    EL_BODY
 } from "../consts";
 import { Canvas } from "./Canvas";
 import { LabelLetter } from "./Label";

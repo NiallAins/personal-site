@@ -151,7 +151,6 @@ $w-layout-pad-bottom: 4.5rem;
     
     &__item {
         @include layout-iso;
-        @include focus-outline;
 
         display: inline-block;
         width: calc(100% - 1rem);
@@ -166,7 +165,14 @@ $w-layout-pad-bottom: 4.5rem;
                 $hover-shift: 0.75rem;
                 translate: #{ $hover-shift * 2 } $hover-shift;
             }
-        }   
+        }
+
+        &:focus-visible::after {
+            content: '';
+            position: absolute;
+            inset: -2rem;
+            background: url('assets/iso-outline.svg') center / 100% no-repeat;
+        }
 
         & > * {
             border: 2px solid $c-text-l;

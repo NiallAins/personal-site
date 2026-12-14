@@ -20,7 +20,13 @@
     &__sea {
         bottom: 0;
         z-index: $z-canvas-fg;
-        transition: translate ease-out $dur-page-open;
+        transition-property: translate;
+        transition-duration: $dur-page-open;
+        transition-timing-function: ease-out;
+
+        .#{ $cl-page-post-intro } & {
+            transition-duration: $dur-post-intro;
+        }
 
         .#{ $cl-page-fouc } & {
             transition: unset;
@@ -49,6 +55,10 @@
 
         &:not(.#{ $cl-boat-active }) {
             @include focus-outline;
+        }
+
+        .#{ $cl-page-inactive } & {
+            display: none;
         }
 
         .#{ $cl-page-inactive } &,
