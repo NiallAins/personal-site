@@ -41,7 +41,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -78,7 +79,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -96,7 +98,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.WebAudio
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -115,7 +118,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "appbar": {
                     "light": true,
                     "hideClose": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             }
         ]
@@ -137,7 +141,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.VueJs
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -189,7 +194,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -266,7 +272,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Javascipt
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -386,7 +393,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -404,7 +412,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "hideClose": true
+                    "hideClose": true,
+                    "bgColor": "#ffffff"
                 }
             }
             // {
@@ -470,7 +479,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "appbar": {
                     "light": true,
                     "hideClose": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -488,7 +498,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "appbar": {
                     "light": true,
                     "hideClose": true,
-                    "minimal": true
+                    "minimal": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -559,7 +570,8 @@ export const PROJECT_DATA: tTopicData[] = [
                     ePageTag.Canvas
                 ],
                 "appbar": {
-                    "light": true
+                    "light": true,
+                    "bgColor": "#ffffff"
                 }
             }
             // {
@@ -629,7 +641,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "hideClose": true
+                    "hideClose": true,
+                    "bgColor": "#ffffff"
                 }
             },
             {
@@ -684,7 +697,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 ],
                 "appbar": {
                     "light": true,
-                    "hideClose": true
+                    "hideClose": true,
+                    "bgColor": "#ffffff"
                 }
             }
             // {

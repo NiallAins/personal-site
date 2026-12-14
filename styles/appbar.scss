@@ -37,7 +37,7 @@ body {
 
 .root {
     --c-bg: #{ $c-bg-dl };
-    background-color: var(--c-bg);
+    background-color: var(--c-page-bg, var(--c-bg));
 
     &--light {
         --c-bg: #{ $c-bg-l };
@@ -243,7 +243,6 @@ body {
         border: none;
         margin: 0;
         transition: height $dur-sh;
-        overscroll-behavior: none;
     }
 
     &.#{ $cl-page-closing } + &__frame {

@@ -100,6 +100,7 @@ export type tProjectData = {
     appbar?: {
         light?: boolean,
         color?: string,
+        bgColor?: string,
         minimal?: boolean,
         hideAbout?: boolean,
         hideClose?: boolean

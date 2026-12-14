@@ -8,6 +8,7 @@
         id="appbar"
         class="appbar{{ appbar.light ? ' appbar--light' : '' }}"
         {{ appbar.color ? `style="--c-bg: ${ appbar.color }"` : '' }}
+        {{ appbar.bgColor ? `style="--c-page-bg: ${ appbar.bgColor }"` : '' }}
     >
         <div class="appbar__container">
             <div class="appbar__header">
