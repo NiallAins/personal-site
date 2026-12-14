@@ -222,6 +222,10 @@
             order: -1;
         }
 
+        &:has(&__image:hover, &__links:hover, &__links-link:focus-visible) &__image {
+            transform: unset;
+        }
+
         &__tags {
             margin: 3rem 0 -0.75rem;
             align-self: center;

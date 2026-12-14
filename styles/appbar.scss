@@ -10,8 +10,29 @@ $z-appbar-about:  next-z();
 $z-appbar:        next-z();
 $z-appbar-close:  next-z();
 
+@mixin appbar-button {
+    @include button-underline-sm;
+
+    font-size: $f-size-bm;
+    font-family: $f-fam-title;
+    text-decoration: none;
+    translate: 0 0.25rem;
+
+    &:hover:not(:active) {
+        translate: 0 0;
+    }
+
+    &:focus-visible {
+        outline-offset: 0.25rem;
+    }
+}
+
 body {
     margin: 0 auto;
+}
+
+.appbar-button {
+    @include appbar-button;
 }
 
 .root {
@@ -68,21 +89,8 @@ body {
         }
 
         &-link {
-            @include button-underline-sm;
-
-            font-size: $f-size-bm;
-            font-family: $f-fam-title;
+            @include appbar-button;
             color: var(--c-fg);
-            text-decoration: none;
-            translate: 0 0.25rem;
-
-            &:hover:not(:active) {
-                translate: 0 0;
-            }
-
-            &:focus-visible {
-                outline-offset: 0.25rem;
-            }
         }
         
         &-close {
