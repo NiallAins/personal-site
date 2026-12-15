@@ -34,6 +34,48 @@ body {
     }
 }
 
+.footer {
+    @include body-text;
+
+    position: relative;
+    z-index: $z-footer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    height: $h-footer - $h-footer-fade - ($w-page-pad * 2);
+    padding: ($w-page-pad + $h-footer-fade) $w-page-pad $w-page-pad;
+    color: $c-text-l-subtle;
+    font-size: $f-size-bxs;
+    line-height: 1rem;
+
+    &__item {
+        padding: 0 0.625rem;
+    }
+
+    &__icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-left: 0.25rem;
+        border: none;
+        opacity: 0.625;
+    }
+
+    @include viewport(desktop) {
+        justify-content: right;
+
+        &__item {
+            &:not(:first-child) {
+                border-left: 1px solid $c-text-l-subtle;
+            }
+
+            &--link:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
 .page-width-container {
     width: calc(100% - #{ $w-page-pad * 2 });
     max-width: $w-page-max;

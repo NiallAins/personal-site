@@ -10,7 +10,10 @@ import {
     Y_UNIT_SCALE, X_UNIT_SCALE,
     HEIGHT_MAIN_SECTION_BOAT_VS,
     BOAT_SECTION_SV,
-    EL_BODY
+    EL_BODY,
+    HEIGHT_FOOTER,
+    COLOR_BG_DL,
+    HEIGHT_FOOTER_FADE
 } from "../consts";
 import { Canvas } from "./Canvas";
 import { LabelLetter } from "./Label";
@@ -30,6 +33,7 @@ import {
 } from "./main";
 import { Boat } from "./Boat";
 // import { _DEBUG_mockBoat as Boat } from "../_debug";
+import { _DEBUG_log } from "../_debug";
 import { _DEBUG_renderBaseIso } from "../_debug";
 
 
@@ -65,7 +69,8 @@ let
     landPreRenderDepth: number,
     terrainLayout_sectionFullHeight: number,
     terrainLayout_offsetY: number,
-    showLetterBack: boolean;
+    showLetterBack: boolean,
+    footerGrad: CanvasGradient | null = null;
 
 
 //
@@ -92,7 +97,13 @@ export function init() {
     });
 }
 
-export function resize(width: number, height: number, canvasOffsetX: number, viewportSm: boolean, rePreRender: boolean) {
+export function resize(
+    width: number,
+    height: number,
+    canvasOffsetX: number,
+    viewportSm: boolean,
+    rePreRender: boolean
+) {
     // Set variables to mobile or desktop sizes
     showLetterBack = !viewportSm;
     overshootMinSea = (viewportSm ? OVERSHOOT_MIN_SEA_ISO_VS : OVERSHOOT_MIN_SEA_ISO_VL) * ISO_SCALE;
@@ -184,6 +195,8 @@ export function resize(width: number, height: number, canvasOffsetX: number, vie
         RIGHT + BOTTOM - PAD_Y,
         LEFT - TOP + PAD_X
     );
+
+    footerGrad = null;
 }
 
 export function preRenderTerrain() {
@@ -249,6 +262,7 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
         );
 
         // Move viewport to match boat
+        _DEBUG_log('Boat.hasControl ' + BOAT.hasControl);
         if (BOAT.hasControl) {
             const
                 SY = window.scrollY,
@@ -352,6 +366,20 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
                     renderLetter(can, t, l);
                     l.drawen = true;
                 });
+        }
+
+        // Footer
+        if (true) {
+            if (!footerGrad) {
+                footerGrad = C.createLinearGradient(
+                    0, EL_BODY.clientHeight - HEIGHT_FOOTER,
+                    0, EL_BODY.clientHeight - HEIGHT_FOOTER + HEIGHT_FOOTER_FADE
+                );
+                footerGrad.addColorStop(0, COLOR_BG_DL + '00');
+                footerGrad.addColorStop(1, COLOR_BG_DL + 'ff');
+            }
+            C.fillStyle = footerGrad;
+            C.fillRect(0, EL_BODY.clientHeight - HEIGHT_FOOTER, can.width, HEIGHT_FOOTER);
         }
         
         Splash.splashes.forEach(s => s.step(dT));

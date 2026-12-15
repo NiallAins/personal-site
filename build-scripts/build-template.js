@@ -25,6 +25,7 @@ async function buildTemplates() {
     const TEMPLATE_VARS = {
         base: BASE_URL,
         desc: MAIN_DESC,
+        year: Math.max(2027, new Date().getFullYear()),
         isProd: IS_PROD,
         umamiSrc: UMAMI_SRC,
         umamiId: UMAMI_PUBLIC_ID,

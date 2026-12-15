@@ -142,6 +142,10 @@
         .#{ $cl-page-win } & {
             background-color: $c-bg-light-1;
         }
+
+        @include viewport(mobile) {
+            margin: 0 1rem;
+        }
     }
     
     &__links {

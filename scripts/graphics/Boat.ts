@@ -322,7 +322,7 @@ export class Boat {
         if (this.crashFade < 1) {
             this.crashFade -= FADE * (this.winState ? 0.25 : 0.1);
             if (this.crashFade <= 0) {
-                this._reset(this.winState);
+                this._reset(this.winState && this.touchTrickCount === 0);
             }
         }
 

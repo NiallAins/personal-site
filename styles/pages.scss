@@ -3,7 +3,10 @@
 @use 'mixins' as *;
 
 @mixin set-main-height($gap, $h-boat-section) {
-    height: to-vh(1 + $gap + $h-boat-section + (6 * ($h-main-section + $gap)) - 0.125);
+    height: calc(
+        to-vh(1 + $gap + $h-boat-section + (6 * ($h-main-section + $gap)) - 0.125) +
+        ($h-footer * 0.5)
+    );
 }
 
 .page {

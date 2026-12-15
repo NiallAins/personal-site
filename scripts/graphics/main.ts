@@ -231,7 +231,7 @@ function renderSky(can: Canvas) {
     const
         RAND = new Rand(),
         COUNT = 50,
-        SCALE = (can.width * can.height) / 650000;
+        SCALE = (can.width * can.height) / 1e6;
 
     for (let i = 0; i < COUNT * SCALE; i++) {
         const
