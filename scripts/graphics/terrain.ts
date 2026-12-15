@@ -262,7 +262,6 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
         );
 
         // Move viewport to match boat
-        _DEBUG_log('Boat.hasControl ' + BOAT.hasControl);
         if (BOAT.hasControl) {
             const
                 SY = window.scrollY,
@@ -369,18 +368,16 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
         }
 
         // Footer
-        if (true) {
-            if (!footerGrad) {
-                footerGrad = C.createLinearGradient(
-                    0, EL_BODY.clientHeight - HEIGHT_FOOTER,
-                    0, EL_BODY.clientHeight - HEIGHT_FOOTER + HEIGHT_FOOTER_FADE
-                );
-                footerGrad.addColorStop(0, COLOR_BG_DL + '00');
-                footerGrad.addColorStop(1, COLOR_BG_DL + 'ff');
-            }
-            C.fillStyle = footerGrad;
-            C.fillRect(0, EL_BODY.clientHeight - HEIGHT_FOOTER, can.width, HEIGHT_FOOTER);
+        if (!footerGrad) {
+            footerGrad = C.createLinearGradient(
+                0, EL_BODY.clientHeight - HEIGHT_FOOTER,
+                0, EL_BODY.clientHeight - HEIGHT_FOOTER + HEIGHT_FOOTER_FADE
+            );
+            footerGrad.addColorStop(0, COLOR_BG_DL + '00');
+            footerGrad.addColorStop(1, COLOR_BG_DL);
         }
+        C.fillStyle = footerGrad;
+        C.fillRect(0, EL_BODY.clientHeight - HEIGHT_FOOTER, can.width, HEIGHT_FOOTER + 2);
         
         Splash.splashes.forEach(s => s.step(dT));
     C.restore();

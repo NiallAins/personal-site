@@ -64,8 +64,16 @@ export function initPages() {
                 <div class="topics__section">
                     <#button
                         class="topics__section-button"
-                        onclick="${ openPage.bind(null, ePages.Topic, ti, -1, false) }"
-                        ontouchend="${ e => { (e.target as HTMLElement).dataset.touchstart ? openPage(ePages.Topic, ti, -1, false) : null } }"
+                        onclick="${ e => {
+                            prevMainFocusEl = e.target as HTMLElement;
+                            openPage(ePages.Topic, ti, -1, false)
+                        } }"
+                        ontouchend="${ e => {
+                            if ((e.target as HTMLElement).dataset.touchstart) {
+                                prevMainFocusEl = e.target as HTMLElement;
+                                openPage(ePages.Topic, ti, -1, false)
+                            }
+                        } }"
                         aria-label="open project topic region"
                     >
                         ${ topic.title }
@@ -80,7 +88,10 @@ export function initPages() {
                     <div class="block-layout__slot">
                         <button
                             class="block-layout__item"
-                            onclick="${ openPage.bind(null, ePages.Project, ti, pi, false) }"
+                            onclick="${ e => {
+                                prevTopicFocusEl = e.target as HTMLElement;
+                                openPage(ePages.Project, ti, pi, false);
+                            } }"
                             aria-label="open project region"
                         >
                             <div></div>
@@ -187,7 +198,7 @@ export function openPageFromUrl() {
         }
     }
 
-    openPage(page, topic, project, true);
+    openPage(page, topic, project, FIRST_VISIT);
 }
 
 
@@ -360,11 +371,11 @@ function transitionPage(pageTo: ePages, delay: number = 0, delayTo: number = 0) 
     if (pageTo === ePages.Main) {
         EL_PAGE_MAIN.removeAttribute('inert');
     }
-    if (PAGE_FROM === ePages.Main) {
-        prevMainFocusEl = document.activeElement as HTMLElement;
-    } else if (PAGE_FROM === ePages.Topic && pageTo === ePages.Project) {
-        prevTopicFocusEl = document.activeElement as HTMLElement;
-    }
+
+    console.log(
+        prevMainFocusEl,
+        prevTopicFocusEl?.innerText
+    );
 
     // Initial page load
     if (!EL_FROM) {

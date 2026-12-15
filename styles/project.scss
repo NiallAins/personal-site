@@ -140,11 +140,12 @@
         margin: 1rem -1rem;
 
         .#{ $cl-page-win } & {
-            background-color: $c-bg-light-1;
+            margin-top: 2.5rem;
+            background-color: change($c-bg-light-1, $alpha: 0.25);
         }
 
         @include viewport(mobile) {
-            margin: 0 1rem;
+            margin: 1rem -0.25rem;
         }
     }
     

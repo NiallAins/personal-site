@@ -88,32 +88,32 @@ export class Boat {
     protected static readonly LIGHT_ACTIVE: number = 2.75;
     protected static readonly LIGHT_INACTIVE: number = 1.5;
     protected static readonly COLLECT_DIST2: number = 5 ** 2;
-    public static readonly CAN_CENTER_LEFT = Boat.CAN_W * 0.5;
-    public static readonly CAN_CENTER_TOP = Boat.CAN_W * 0.625;
-    public static readonly CAN_CENTER_BOTTOM = Boat.CAN_W * 0.375;
     protected static readonly GUI_COLOR = COLOR_TEXT_L;
     protected static readonly GUI_COLOR_ARR = arrayFromHex(Boat.GUI_COLOR);
     protected static readonly GUI_COLOR_ARR_SUCCESS = [133, 194,  23];
     protected static readonly GUI_COLOR_ARR_WARNING = [243,  88,  78];
+    protected static readonly CAN_CENTER_LEFT = Boat.CAN_W * 0.5;
+    protected static readonly CAN_CENTER_TOP = Boat.CAN_W * 0.625;
+    protected static readonly CAN_CENTER_BOTTOM = Boat.CAN_W * 0.375;
 
     // Planar movement
-    protected static DDP = 0.035;
-    protected static DDP_REV = Boat.DDP * -0.2;
-    protected static DP_MAX2 = 0.7 ** 2;
+    protected static readonly DDP = 0.035;
+    protected static readonly DDP_REV = Boat.DDP * -0.2;
+    protected static readonly DP_MAX2 = 0.7 ** 2;
 
     // Vertical movement
-    protected static DP_JUMP_SM = 1;
-    protected static DP_JUMP_LG = 1.5;
-    protected static DP_JUMP_RESET = 0.2;
-    protected static GRAV = -0.08;
-    protected static FRIC_P = {
+    protected static readonly DP_JUMP_SM = 1;
+    protected static readonly DP_JUMP_LG = 1.5;
+    protected static readonly DP_JUMP_RESET = 0.2;
+    protected static readonly GRAV = -0.08;
+    protected static readonly FRIC_P = {
         [eSurface.Sea]: 0.97,
         [eSurface.Land]: 0.95,
         [eSurface.Air]: 1
     };
 
     // Anglular movement
-    protected static DDA = {
+    protected static readonly DDA = {
         [eSurface.Sea]: 0.06,
         [eSurface.Land]: 0.025,
         [eSurface.Air]: {
@@ -122,8 +122,8 @@ export class Boat {
             [eRotation.Roll]: 0.03
         }
     };
-    protected static DDA_SV = 18;
-    protected static DDA_MAX = {
+    protected static readonly DDA_SV = 14;
+    protected static readonly DDA_MAX = {
         [eSurface.Sea]: 0.15,
         [eSurface.Land]: 0.075,
         [eSurface.Air]: {
@@ -132,12 +132,13 @@ export class Boat {
             [eRotation.Roll]: 0.37
         }
     };
-    protected static FRIC_A = {
+    protected static readonly FRIC_A = {
         [eSurface.Sea]: -0.25,
         [eSurface.Land]: -0.3,
         [eSurface.Air]: 0
     };
-    protected static CRASH_TOLERANCE = 0.15;
+    protected static readonly CRASH_TOLERANCE = 0.15;
+    protected static readonly TOUCH_TRICK_WIN_COUNT = 3;
 
 
     //
@@ -163,7 +164,7 @@ export class Boat {
     private allowControl = false;
     private crashFade = 0;
     private touchClick = false;
-    private wasTouchClick = false;
+    private hasTouch = false;
     private touchTrickCount = 0;
     private winState = false;
     private readonly LIGHT: Three.DirectionalLight;
@@ -187,7 +188,7 @@ export class Boat {
     // Public properties
     //
 
-    public hasControl: boolean = false;
+    public hasControl = false;
 
     get x() {
         return this.p.x;
@@ -211,7 +212,7 @@ export class Boat {
             EL_BOAT.addEventListener('click', e => {
                 if (isTouchEvent(e)) {
                     this.touchClick = true;
-                    this.wasTouchClick = true;
+                    this.hasTouch = true;
                 } else {
                     this.toggleControls(true);
                     if (!this.GUI.fade) {
@@ -258,6 +259,7 @@ export class Boat {
         this.initP.x = x;
         this.initP.y = y;
         this.bounds = bounds;
+        this.hasTouch = false;
 
         this._reset();
     }
@@ -322,7 +324,7 @@ export class Boat {
         if (this.crashFade < 1) {
             this.crashFade -= FADE * (this.winState ? 0.25 : 0.1);
             if (this.crashFade <= 0) {
-                this._reset(this.winState && this.touchTrickCount === 0);
+                this._reset(this.winState);
             }
         }
 
@@ -333,6 +335,8 @@ export class Boat {
                 .forEach(c => {
                     if (((this.p.x - c.isoX) ** 2) + ((this.p.y - c.isoY) ** 2) < Boat.COLLECT_DIST2) {
                         trackBoatCublet();
+                        this.GUI.timer += 0.025;
+                        this.GUI.successFade = 1;
                         c.caught = true;
                     }
                 });
@@ -418,62 +422,64 @@ export class Boat {
         can.CTX.globalAlpha = 1;
 
         // Draw GUI controls / timer
-        const FADE = Math.max(0, (this.GUI.fade >= 0 ? this.GUI.fade : 1 + this.GUI.fade) * 0.5);
-        if (FADE) {
-            const
-                KEY_W = 18,
-                KEY_S = 4;
+        if (!this.hasTouch) {
+            const FADE = Math.max(0, (this.GUI.fade >= 0 ? this.GUI.fade : 1 + this.GUI.fade) * 0.5);
+            if (FADE) {
+                const
+                    KEY_W = 18,
+                    KEY_S = 4;
 
-            C.save();
-            C.translate(sx + KEY_W * 3, sy - KEY_W * 2);
+                C.save();
+                C.translate(sx + KEY_W * 3, sy - KEY_W * 2);
 
-            if (this.GUI.controlsComplete) {
-                C.globalAlpha = FADE;
-                C.lineWidth = KEY_W * 0.5;
-                C.strokeStyle = arrayToColor(
-                    easeArray(
-                        easeArray(Boat.GUI_COLOR_ARR, Boat.GUI_COLOR_ARR_WARNING, 1 - ((this.GUI.timer - 0.25) / 0.25)),
-                        Boat.GUI_COLOR_ARR_SUCCESS, this.GUI.successFade
-                    )
-                );
-                C.beginPath();
-                    C.arc(
-                        KEY_W, KEY_W * -3,
-                        KEY_W * 1.5,
-                        (Math.PI * -0.5) + (Math.PI * 2 * this.GUI.timer),
-                        Math.PI * -0.5,
-                        true
+                if (this.GUI.controlsComplete && !this.hasTouch) {
+                    C.globalAlpha = FADE;
+                    C.lineWidth = KEY_W * 0.5;
+                    C.strokeStyle = arrayToColor(
+                        easeArray(
+                            easeArray(Boat.GUI_COLOR_ARR, Boat.GUI_COLOR_ARR_WARNING, 1 - ((this.GUI.timer - 0.25) / 0.25)),
+                            Boat.GUI_COLOR_ARR_SUCCESS, this.GUI.successFade
+                        )
                     );
-                C.stroke();
-            } else {
-                C.fillStyle = Boat.GUI_COLOR;
+                    C.beginPath();
+                        C.arc(
+                            KEY_W, KEY_W * -3,
+                            KEY_W * 1.5,
+                            (Math.PI * -0.5) + (Math.PI * 2 * this.GUI.timer),
+                            Math.PI * -0.5,
+                            true
+                        );
+                    C.stroke();
+                } else {
+                    C.fillStyle = Boat.GUI_COLOR;
 
-                if (this.GUI.controls.space > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.space;
-                    C.fillRect(0, 0, 4 * KEY_W + 3 * KEY_S, KEY_W);
-                }
+                    if (this.GUI.controls.space > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls.space;
+                        C.fillRect(0, 0, 4 * KEY_W + 3 * KEY_S, KEY_W);
+                    }
 
-                C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S * 2));
-                if (this.GUI.controls.left > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.left;
-                    C.fillRect(0, 0, KEY_W, KEY_W);
-                }
-                if (this.GUI.controls.down > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.down
-                    C.fillRect(KEY_W + KEY_S, 0, KEY_W, KEY_W);
-                }
-                if (this.GUI.controls.right > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.right
-                    C.fillRect((KEY_W + KEY_S) * 2, 0, KEY_W, KEY_W);
-                }
+                    C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S * 2));
+                    if (this.GUI.controls.left > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls.left;
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controls.down > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls.down
+                        C.fillRect(KEY_W + KEY_S, 0, KEY_W, KEY_W);
+                    }
+                    if (this.GUI.controls.right > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls.right
+                        C.fillRect((KEY_W + KEY_S) * 2, 0, KEY_W, KEY_W);
+                    }
 
-                C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S));
-                if (this.GUI.controls.up > 0) {
-                    C.globalAlpha = FADE * this.GUI.controls.up;
-                    C.fillRect(0, 0, KEY_W, KEY_W);
+                    C.translate(KEY_W + KEY_S, -1 * (KEY_W + KEY_S));
+                    if (this.GUI.controls.up > 0) {
+                        C.globalAlpha = FADE * this.GUI.controls.up;
+                        C.fillRect(0, 0, KEY_W, KEY_W);
+                    }
                 }
+                C.restore();
             }
-            C.restore();
         }
 
         // Button
@@ -537,6 +543,10 @@ export class Boat {
     private _reset(isQuick: boolean = false) {
         this.a = new Vec(0, 0, 0);
         EL_BOAT.classList.add(CLASS_BOAT_HIDE_FOCUS);
+
+        if (this.touchTrickCount < Boat.TOUCH_TRICK_WIN_COUNT) {
+            this.touchTrickCount = 0;
+        }
 
         if (isQuick) {
             this.hasControl = true;
@@ -857,8 +867,7 @@ export class Boat {
                 ROLL_MOD > 0.5 - Boat.CRASH_TOLERANCE && ROLL_MOD < 0.5 + Boat.CRASH_TOLERANCE
             )
         ) {
-            trackBoatEnd(this.wasTouchClick ? eBoatEnd.TouchCrash : eBoatEnd.Crash);
-            this.wasTouchClick = false;
+            trackBoatEnd(this.hasTouch ? eBoatEnd.TouchCrash : eBoatEnd.Crash);
             this.hasControl = false;
             this.crashFade -= 0.01;
             if (this.GUI.fade !== 0) {
@@ -878,15 +887,14 @@ export class Boat {
                 this.GUI.successFade = 1;
                 hasTrick = true;
             }
-            if (this.wasTouchClick) {
+            if (this.hasTouch) {
                 if (hasTrick) {
                     this.touchTrickCount += 1;
-                    if (this.touchTrickCount === 3) {
+                    if (this.touchTrickCount === Boat.TOUCH_TRICK_WIN_COUNT) {
                         this._triggerWinState();
                     }
                 }
                 trackBoatEnd(eBoatEnd.TouchLand);
-                this.wasTouchClick = false;
             }
 
             // Convert y axis half flips to z axis rotation
@@ -908,10 +916,17 @@ export class Boat {
 
     private _triggerWinState() {
         trackBoatEnd(eBoatEnd.Win);
-        this.winState = true;
+        if (this.touchTrickCount === 0) {
+            this.winState = true;
+        }
         this.GUI.fade = -0.01;
-        this.dP.z = Boat.DP_JUMP_LG;
-        this.dA.x += 0.6;
+        if (this.hasTouch) {
+            this.dP.z = Boat.DP_JUMP_LG * 1.25;
+            this.dA.y = 0.1;
+        } else {
+            this.dP.z = Boat.DP_JUMP_LG;
+            this.dA.x += 0.6;
+        }
         setTimeout(
             () => {
                 this.toggleControls(false);
@@ -924,7 +939,7 @@ export class Boat {
                     1000
                 )
             },
-            1000
+            2000
         )
     }
 
