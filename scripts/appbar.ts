@@ -25,8 +25,8 @@ if (window.appbarStandalone) {
 
     // Template
     const APPBAR_TEMPLATE = document.createElement('div');
-    EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
     APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
+    EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
 
     // Analytics
     const APPBAR_ANALYTICS = document.createElement('script');
