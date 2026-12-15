@@ -26,8 +26,8 @@ export class Splash {
 
     public getZ(x: number, y: number): number {
         const DIST =
-            Math.pow(x - this.x, 2) +
-            Math.pow(y - this.y, 2);
+            (x - this.x)**2 +
+            (y - this.y)**2;
 
         return DIST < SPLASH_MAX_DIST
             ?  Math.cos((DIST / SPLASH_FADE_DIST) - this.period + 3.14) *

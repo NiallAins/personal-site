@@ -164,6 +164,7 @@ export class Boat {
     private crashFade = 0;
     private touchClick = false;
     private wasTouchClick = false;
+    private touchTrickCount = 0;
     private winState = false;
     private readonly LIGHT: Three.DirectionalLight;
     private readonly CAN: HTMLCanvasElement;
@@ -336,25 +337,7 @@ export class Boat {
                     }
                 });
             if (Cublet.CUBLETS.every(c => c.caught)) {
-                trackBoatEnd(eBoatEnd.Win);
-                this.winState = true;
-                this.GUI.fade = -0.01;
-                this.dP.z = Boat.DP_JUMP_LG;
-                this.dA.x += 0.6;
-                setTimeout(
-                    () => {
-                        this.toggleControls(false);
-                        window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        });
-                        setTimeout(
-                            () => EL_ROOT.classList.add(CLASS_PAGE_WIN),
-                            1000
-                        )
-                    },
-                    1000
-                )
+               this._triggerWinState();
             }
         }
         Cublet.CUBLETS
@@ -882,19 +865,28 @@ export class Boat {
                 this.GUI.fade = -0.01;
             }
         } else {
+            let hasTrick = false;
             if (FLIP >= 1 - Boat.CRASH_TOLERANCE) {
                 trackBoatFlip(false);
                 this.GUI.timer += 0.1;
                 this.GUI.successFade = 1;
+                hasTrick = true;
             }
             if (ROLL >= 1 - Boat.CRASH_TOLERANCE) {
                 trackBoatFlip(true);
                 this.GUI.timer += 0.2;
                 this.GUI.successFade = 1;
+                hasTrick = true;
             }
             if (this.wasTouchClick) {
+                if (hasTrick) {
+                    this.touchTrickCount += 1;
+                    if (this.touchTrickCount === 3) {
+                        this._triggerWinState();
+                    }
+                }
                 trackBoatEnd(eBoatEnd.TouchLand);
-                this.wasTouchClick = false
+                this.wasTouchClick = false;
             }
 
             // Convert y axis half flips to z axis rotation
@@ -912,6 +904,28 @@ export class Boat {
         }
 
         Splash.createSplash(...ptToScreen(this.x, this.y), 1);
+    }
+
+    private _triggerWinState() {
+        trackBoatEnd(eBoatEnd.Win);
+        this.winState = true;
+        this.GUI.fade = -0.01;
+        this.dP.z = Boat.DP_JUMP_LG;
+        this.dA.x += 0.6;
+        setTimeout(
+            () => {
+                this.toggleControls(false);
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                setTimeout(
+                    () => EL_ROOT.classList.add(CLASS_PAGE_WIN),
+                    1000
+                )
+            },
+            1000
+        )
     }
 
     private _updateShowControls() {

@@ -28,6 +28,7 @@ import { Splash } from "./Splash";
 export class Label {
     private EL: HTMLButtonElement;
     private readonly BREAK_CHAR: string = '/';
+    private removeSplashTrigger?: () => void;
     
     public readonly LETTERS: LabelLetter[];
     public readonly INDEX: number;
@@ -158,7 +159,8 @@ export class Label {
         const
             CENTER_X = (this.LETTERS[0].x + this.LETTERS[this.LETTERS.length - 1].x) * 0.5,
             CENTER_Y = (this.LETTERS[0].y + this.LETTERS[this.LETTERS.length - 1].y) * 0.5;
-        this.pressAni.addEventListener(
+        this.removeSplashTrigger?.();
+        this.removeSplashTrigger = this.pressAni.addEventListener(
             'forwardcomplete',
             () => Splash.createSplash(CENTER_X, CENTER_Y - window.scrollY, 2)
         );
