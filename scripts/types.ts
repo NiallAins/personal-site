@@ -25,7 +25,8 @@ export enum ePageTag {
     CameraAPI,
     StripeAPI,
     StravaAPI,
-    UmamiAPI
+    UmamiAPI,
+    ProgWebApp
 };
 
 export enum eEaseType {

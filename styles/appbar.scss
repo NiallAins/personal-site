@@ -248,4 +248,8 @@ body {
     &.#{ $cl-page-closing } + &__frame {
         height: 100svh;
     }
+
+    @media not (display-mode: browser) {
+        display: none;
+    }
 }

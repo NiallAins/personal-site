@@ -210,13 +210,15 @@ export const PROJECT_DATA: tTopicData[] = [
                 "tags": [
                     ePageTag.Javascipt,
                     ePageTag.Canvas,
-                    ePageTag.CameraAPI
+                    ePageTag.CameraAPI,
+                    ePageTag.ProgWebApp
                 ],
                 "externalLink": true,
                 "appbar": {
                     "color": "#111111",
                     "minimal": true,
-                    "hideAbout": true
+                    "hideAbout": true,
+                    "hideClose": true
                 }
             },
             {
@@ -371,7 +373,8 @@ export const PROJECT_DATA: tTopicData[] = [
                 "linkCode": "https://github.com/NiallAins/MageHand",
                 "externalLink": true,
                 "tags": [
-                    ePageTag.VueJs
+                    ePageTag.VueJs,
+                    ePageTag.ProgWebApp
                 ],
                 "appbar": {
                     "color": "#111111",
@@ -453,13 +456,15 @@ export const PROJECT_DATA: tTopicData[] = [
                 "linkCode": "https://github.com/NiallAins/running-pace-calculator",
                 "externalLink": true,
                 "tags": [
-                    ePageTag.Typescript
+                    ePageTag.Typescript,
+                    ePageTag.ProgWebApp
                 ],
                 "appbar": {
                     "color": "#ea762d",
                     "minimal": true,
                     "light": true,
-                    "hideClose": true
+                    "hideClose": true,
+                    "hideAbout": true
                 }
             },
             {

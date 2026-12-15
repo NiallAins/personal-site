@@ -17,15 +17,13 @@ declare const window: Window & {
     umamiBeforeSend: (_: any, payload: { [key: string]: any }) => { [key: string]: any }
 };
 if (window.appbarStandalone) {
+    // Styles
     const APPBAR_STYLE = document.createElement('link');
     APPBAR_STYLE.setAttribute('rel', 'stylesheet');
     APPBAR_STYLE.setAttribute('href', '{{ base }}appbar-style.css');
     document.head.appendChild(APPBAR_STYLE);
 
-    const APPBAR_TEMPLATE = document.createElement('div');
-    APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
-    EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
-
+    // Analytics
     const APPBAR_ANALYTICS = document.createElement('script');
     APPBAR_ANALYTICS.setAttribute('src', '{{ umamiSrc }}');
     APPBAR_ANALYTICS.setAttribute('data-website-id', '{{ umamiId }}');
@@ -43,6 +41,13 @@ if (window.appbarStandalone) {
         url: '/{{ titleKebab }}'
     });
     document.head.appendChild(APPBAR_ANALYTICS);
+
+    // Tempalte, delay to prevent FOUC
+    setTimeout(() => {
+        const APPBAR_TEMPLATE = document.createElement('div');
+        APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
+        EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
+    }, 100);
 }
 
 
