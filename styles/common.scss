@@ -3,7 +3,6 @@
 
 
 html {
-    @include page-background;
     @include scrollbar;
 
     font-size: $f-size-base;

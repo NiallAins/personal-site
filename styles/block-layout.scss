@@ -154,6 +154,7 @@ $w-layout-pad-bottom: 4.5rem;
 
         display: inline-block;
         width: calc(100% - 1rem);
+        -webkit-tap-highlight-color: transparent;
         transition:
             scale $dur-page-open,
             opacity $dur-sh $dur-lg,

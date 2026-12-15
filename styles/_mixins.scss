@@ -281,15 +281,6 @@ $breakpoints: (
 // Containers
 //
 
-@mixin page-background {
-    background: linear-gradient(
-            $c-bg-d 0,
-            $c-bg-dl 75svh,
-            $c-bg-dl
-        ),
-        $c-bg-dl;
-}
-
 @mixin scrollbar {
     @include viewport(desktop) {
         &::-webkit-scrollbar {

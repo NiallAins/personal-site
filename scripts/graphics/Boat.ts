@@ -1,10 +1,15 @@
 import * as Three from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {
+    CAN_QUALITY, INV_45, ISO_SCALE_LG, VAR_BOAT_TILT,
+    CLASS_BOAT_ACTIVE, CLASS_BOAT_HIDE_FOCUS, CLASS_BOAT_INACTIVE, CLASS_PAGE_DISABLE, CLASS_PAGE_WIN,
+    COLOR_TEXT_L, COLOR_TEXT_SHADOW,
+    EL_BOAT, EL_BODY, EL_PAGE_MAIN, EL_ROOT,
+} from '../consts';
 import { _DEBUG_log } from "../_debug";
 import { isTouchEvent, KEYS, toggleKeyLock } from "./Inputs";
 import { ptToScreen } from "./terrain";
 import { Splash } from './Splash';
-import { CAN_QUALITY, CLASS_BOAT_ACTIVE, CLASS_BOAT_HIDE_FOCUS, CLASS_BOAT_INACTIVE, CLASS_PAGE_DISABLE, COLOR_TEXT_L, COLOR_TEXT_SHADOW, EL_BOAT, EL_BODY, EL_PAGE_MAIN, INV_45, ISO_SCALE_LG, VAR_BOAT_TILT } from '../consts';
 import { Canvas } from './Canvas';
 import { zUnit as Z_UNIT } from './main';
 import { Cublet } from './Cublet';
@@ -336,6 +341,20 @@ export class Boat {
                 this.GUI.fade = -0.01;
                 this.dP.z = Boat.DP_JUMP_LG;
                 this.dA.x += 0.6;
+                this.toggleControls(false);
+                setTimeout(
+                    () => {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                        setTimeout(
+                            () => EL_ROOT.classList.add(CLASS_PAGE_WIN),
+                            800
+                        )
+                    },
+                    1000
+                )
             }
         }
         Cublet.CUBLETS

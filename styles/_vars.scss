@@ -142,6 +142,13 @@ $c-text-shadow:        #11111188;
 $c-text-select:        #4848c8;
 $c-bg-select:            change($c-text-select, $alpha: 50%);
 
+$c-bg-night-0: $c-bg-d;
+$c-bg-night-1: $c-bg-dl;
+$c-bg-light-0: #1b4793;
+$c-bg-light-1: #0d5472;
+$c-bg-light-2: #98525e;
+$c-bg-light-3: #e1a477;
+
 
 //
 // Animation durations
@@ -151,6 +158,7 @@ $dur-sh:                    500ms;
 $dur-lg:                   1000ms;
 $dur-page-open:             800ms;
 $dur-post-intro:           1400ms;
+$dur-sunrise:              2400ms;
 $dur-project-open-delay:    250ms;
 $dur-topic-button-down:     200ms;
 $dur-topic-button-delay:    300ms;
@@ -177,5 +185,6 @@ $cl-page-inactive:          "page--inactive";
 $cl-page-disable:           "page--disable";
 $cl-page-closing:           "page--closing";
 $cl-page-sub-opening:       "page--sub-opening";
+$cl-page-win:               "page--win-state";
 $cl-project-link-missing:   "project__link--missing";
 $cl-topic-button-disabled:  "topic__section-button--disabled";

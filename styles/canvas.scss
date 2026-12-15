@@ -1,6 +1,31 @@
 @use 'vars' as *;
 @use 'mixins' as *;
 
+html {
+    $bg-light-offset: 150vh;
+    background:
+        linear-gradient(
+            $c-bg-night-0  15vh,
+            $c-bg-night-1  60vh
+        ) 0 0 / 100% 100vh + $bg-light-offset no-repeat,
+        $c-bg-night-1;
+    transition: background-position-y $dur-sunrise;
+
+    &.#{ $cl-page-win } {
+        background: linear-gradient(
+            $c-bg-night-0  15vh,
+            $c-bg-night-1  50vh,
+            $c-bg-night-1 100vh,
+            $c-bg-light-0   0vh + $bg-light-offset,
+            $c-bg-light-1  33vh + $bg-light-offset,
+            $c-bg-light-2  66vh + $bg-light-offset,
+            $c-bg-light-3,
+        )  0 0 / 100% 100vh + $bg-light-offset no-repeat;
+        background-position-y: -1 * $bg-light-offset;
+        background-attachment: fixed;
+    }
+}
+
 .canvas {
     &__sky,
     &__sea {
@@ -20,7 +45,7 @@
     &__sea {
         bottom: 0;
         z-index: $z-canvas-fg;
-        transition-property: translate;
+        transition-property: translate, filter;
         transition-duration: $dur-page-open;
         transition-timing-function: ease-out;
 
@@ -36,6 +61,10 @@
         .#{ $cl-page-closing } > & {
             pointer-events: none;
             translate: 0 100vh;
+        }
+
+        #{ $cl-page-win } & {
+            filter: brightness(1.25);
         }
     }
 
