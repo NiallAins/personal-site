@@ -23,6 +23,11 @@ if (window.appbarStandalone) {
     APPBAR_STYLE.setAttribute('href', '{{ base }}appbar-style.css');
     document.head.appendChild(APPBAR_STYLE);
 
+    // Template
+    const APPBAR_TEMPLATE = document.createElement('div');
+    EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
+    APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
+
     // Analytics
     const APPBAR_ANALYTICS = document.createElement('script');
     APPBAR_ANALYTICS.setAttribute('src', '{{ umamiSrc }}');
@@ -41,13 +46,6 @@ if (window.appbarStandalone) {
         url: '/{{ titleKebab }}'
     });
     document.head.appendChild(APPBAR_ANALYTICS);
-
-    // Tempalte, delay to prevent FOUC
-    setTimeout(() => {
-        const APPBAR_TEMPLATE = document.createElement('div');
-        APPBAR_TEMPLATE.innerHTML = `{{ appbarHtml }}`;
-        EL_BODY.prepend(APPBAR_TEMPLATE.children[0]);
-    }, 100);
 }
 
 

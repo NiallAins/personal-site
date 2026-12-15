@@ -160,6 +160,7 @@ body {
                 @include body-text;
                 font-size: $f-size-bs;
 
+                display: block !important;
                 position: fixed;
                 top: 0;
                 left: 0;
@@ -187,7 +188,7 @@ body {
             }
 
             &.#{ $cl-page-inactive } &-content {
-                display: none;
+                display: none !important;
             }
 
             &.#{ $cl-page-sub-opening } &-content {
