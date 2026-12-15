@@ -922,7 +922,7 @@ export class Boat {
         this.GUI.fade = -0.01;
         if (this.hasTouch) {
             this.dP.z = Boat.DP_JUMP_LG * 1.25;
-            this.dA.y = 0.1;
+            this.dA.y = 0.07;
         } else {
             this.dP.z = Boat.DP_JUMP_LG;
             this.dA.x += 0.6;
