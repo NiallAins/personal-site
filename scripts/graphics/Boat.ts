@@ -341,16 +341,16 @@ export class Boat {
                 this.GUI.fade = -0.01;
                 this.dP.z = Boat.DP_JUMP_LG;
                 this.dA.x += 0.6;
-                this.toggleControls(false);
                 setTimeout(
                     () => {
+                        this.toggleControls(false);
                         window.scrollTo({
                             top: 0,
                             behavior: 'smooth'
                         });
                         setTimeout(
                             () => EL_ROOT.classList.add(CLASS_PAGE_WIN),
-                            800
+                            1000
                         )
                     },
                     1000
