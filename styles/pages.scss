@@ -2,21 +2,21 @@
 @use 'util' as *;
 @use 'mixins' as *;
 
-@mixin set-main-height($gap, $h-boat-section) {
+@mixin set-main-height($gap, $h-boat-section, $h-foot) {
     height: calc(
         to-vh(1 + $gap + $h-boat-section + (6 * ($h-main-section + $gap)) - 0.125) +
-        ($h-footer * 0.5)
+        ($h-foot * 0.5)
     );
 }
 
 .page {
     &--main {
-        @include set-main-height($h-main-section-gap-vl, 0);
+        @include set-main-height($h-main-section-gap-vl, 0, $h-footer-vl);
         overflow: hidden;
         
         @include viewport(mobile) {
-            @include set-main-height($h-main-section-gap-vs, $h-main-section-boat-vs);
-            padding-bottom: 4rem;
+            @include set-main-height($h-main-section-gap-vs, $h-main-section-boat-vs, $h-footer-vs);
+            padding-bottom: 8rem;
         }
 
         html:has(&.#{ $cl-page-closing }) {

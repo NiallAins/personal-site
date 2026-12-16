@@ -5,16 +5,13 @@ import {
     COLOR_TEXT_L, COLOR_TEXT_L_OUTLINE_L,
     WIDTH_STROKE_OUTLINE, WIDTH_STROKE_UNDERLINE,
     HEIGHT_MAIN_SECTION, HEIGHT_MAIN_SECTION_GAP_VS, HEIGHT_MAIN_SECTION_GAP_VL,
+    HEIGHT_FOOTER_VL, HEIGHT_FOOTER_VS, HEIGHT_FOOTER_FADE,
     TERRAIN_TYPES, TERRAIN_COLOR_LAND, TERRAIN_SEA_NOISE,
     WIDTH_PAGE_BG_MAX,
     Y_UNIT_SCALE, X_UNIT_SCALE,
     HEIGHT_MAIN_SECTION_BOAT_VS,
     BOAT_SECTION_SV,
     EL_BODY,
-    HEIGHT_FOOTER,
-    COLOR_BG_DL,
-    HEIGHT_FOOTER_FADE,
-    COLOR_TERRAIN_SEA,
     COLOR_HSL_TERRAIN_SEA
 } from "../consts";
 import { Canvas } from "./Canvas";
@@ -72,6 +69,7 @@ let
     terrainLayout_sectionFullHeight: number,
     terrainLayout_offsetY: number,
     showLetterBack: boolean,
+    footerHeight: number,
     footerGrad: CanvasGradient | null = null;
 
 
@@ -205,6 +203,7 @@ export function resize(
     );
 
     footerGrad = null;
+    footerHeight = viewportSm ? HEIGHT_FOOTER_VS : HEIGHT_FOOTER_VL;
 }
 
 export function preRenderTerrain() {
@@ -378,8 +377,8 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
         // Footer
         if (!footerGrad) {
             footerGrad = C.createLinearGradient(
-                0, EL_BODY.clientHeight - HEIGHT_FOOTER,
-                0, EL_BODY.clientHeight - HEIGHT_FOOTER + HEIGHT_FOOTER_FADE
+                0, EL_BODY.clientHeight - footerHeight,
+                0, EL_BODY.clientHeight - footerHeight + HEIGHT_FOOTER_FADE
             );
             const HSL = COLOR_HSL_TERRAIN_SEA.slice(0, 3);
             HSL[2] *= 0.7;
@@ -387,7 +386,7 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
             footerGrad.addColorStop(1, `hsl(${ HSL.join(' ') } / 1)`);
         }
         C.fillStyle = footerGrad;
-        C.fillRect(0, EL_BODY.clientHeight - HEIGHT_FOOTER, can.width, HEIGHT_FOOTER + 2);
+        C.fillRect(0, EL_BODY.clientHeight - footerHeight, can.width, footerHeight + 2);
         
         Splash.splashes.forEach(s => s.step(dT));
     C.restore();

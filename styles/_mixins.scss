@@ -242,6 +242,10 @@ $breakpoints: (
         background-color: $c-bg-dl;
         transition: translate $dur-lg;
         translate: 0 0;
+
+        .#{ $cl-page-win } & {
+            background-color: $c-bg-light-3;
+        }
     }
 
     &::after {
@@ -289,6 +293,10 @@ $breakpoints: (
         
         &::-webkit-scrollbar-track {
             background: $c-bg-dl;
+
+            .#{ $cl-page-win } & {
+                background: $c-bg-light-1;
+            }
         }
         
         &::-webkit-scrollbar-thumb {

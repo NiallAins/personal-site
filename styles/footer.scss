@@ -10,8 +10,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    height: $h-footer - $h-footer-fade - ($w-page-pad * 2);
-    margin-top: 7.125rem;
+    height: $h-footer-vl - $h-footer-fade - ($w-page-pad * 2);
+    margin-top: 9rem;
     padding: ($w-page-pad + $h-footer-fade) $w-page-pad $w-page-pad;
     font-size: $f-size-bxs;
     line-height: 1rem;

@@ -63,7 +63,7 @@ html {
             translate: 0 100vh;
         }
 
-        #{ $cl-page-win } & {
+        .#{ $cl-page-win } & {
             filter: brightness(1.25);
         }
     }

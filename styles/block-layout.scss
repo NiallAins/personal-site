@@ -177,14 +177,23 @@ $w-layout-pad-bottom: 4.5rem;
 
         & > * {
             border: 2px solid $c-text-l;
+            
             background-color: $c-bg-dl;
+            
+            .#{ $cl-page-win } & {
+                background-color: $c-bg-light-1;
+            }
         }
 
         &-image {
             z-index: 1;
-            background: 
-                var(--bg-url) center / calc(100% - 2rem) no-repeat,
-                var(--bg-color, #{ $c-bg-dl });
+
+            &,
+            .#{ $cl-page-win } & {
+                background: 
+                    var(--bg-url) center / calc(100% - 2rem) no-repeat,
+                    var(--bg-color, #{ $c-bg-dl });
+            }
         }
 
         &-label {
@@ -196,7 +205,6 @@ $w-layout-pad-bottom: 4.5rem;
             text-align: center;
             color: $c-text-l;
             text-decoration: none;
-            background-color: $c-bg-dl;
             line-height: 1;
 
             &-content {

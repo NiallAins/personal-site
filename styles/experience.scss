@@ -59,6 +59,10 @@ $cv-bp-sm: '(max-width: 40rem)';
         border-radius: 100%;
         background: $c-bg-dl;
         transition: bottom $dur-lg;
+        
+        .#{ $cl-page-win } & {
+            background: $c-bg-light-3;
+        }
     }
 
     &__close:hover,
@@ -453,17 +457,17 @@ $cv-bp-sm: '(max-width: 40rem)';
         }
 
         .cv {
+            --cv-c-primary: #{ $cv-c-print-primary };
+            --cv-c-font: #{ $cv-c-print-font };
+            --cv-c-bg: #{ $cv-c-print-bg };
+            --cv-f-thin: 400;
+
             grid-template-columns: auto 16rem;
             width: unset;
             min-height: calc(100% - 4rem);
             padding: 2rem;
             margin: 0 auto;
             zoom: 0.875;
-
-            --cv-c-primary: #{ $cv-c-print-primary };
-            --cv-c-font: #{ $cv-c-print-font };
-            --cv-c-bg: #{ $cv-c-print-bg };
-            --cv-f-thin: 400;
 
             &__header-links {
                 width: 20rem;

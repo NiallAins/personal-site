@@ -205,7 +205,7 @@ export const PROJECT_DATA: tTopicData[] = [
                     "Find the colour name for whatever object your camera ia pointing, or get the colour palette of a whole scene.",
                     "Based on a database of 1,500 specific colour names scraped from the internet."
                 ],
-                "linkLive": "https://campalette.niallains.github.io/",
+                "linkLive": "https://campalette.nialdesign.dev/",
                 "linkCode": "https://github.com/NiallAins/camera-color-picker",
                 "tags": [
                     ePageTag.Javascipt,
