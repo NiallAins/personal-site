@@ -85,7 +85,7 @@ export const
     COLOR_BG_DL: string = '#111128',
     COLOR_BG_L: string = '#eeeeee',
     COLOR_TEXT_L: string = '#ffffff',
-    COLOR_TEXT_L_SUBTLE: string = '#9292b8',
+    COLOR_TEXT_L_SUBTLE: string = '#7e7ead',
     COLOR_TEXT_D: string = '#111128',
     COLOR_TEXT_L_OUTLINE_L: string = 'hsl(174, 53%, 16%)',
     COLOR_TEXT_L_OUTLINE_D: string = '#111128',

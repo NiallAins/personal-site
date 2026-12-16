@@ -143,8 +143,9 @@ export type tTerrain = {
     distBase: number,
     dist: number,
     color: tColorLayers,
+    noise: Noise,
     noiseWidthBase: number,
-    noise: Noise
+    noiseParams: [number, number, number]
 };
 
 export type tBoatAttempt = {

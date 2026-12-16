@@ -1,0 +1,49 @@
+@use 'mixins' as *;
+@use 'vars' as *;
+
+.footer {
+    @include body-text;
+
+    position: relative;
+    z-index: $z-footer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    height: $h-footer - $h-footer-fade - ($w-page-pad * 2);
+    margin-top: 7.125rem;
+    padding: ($w-page-pad + $h-footer-fade) $w-page-pad $w-page-pad;
+    font-size: $f-size-bxs;
+    line-height: 1rem;
+    opacity: 0.625;
+
+    &__item {
+        padding: 0 0.625rem;
+    }
+
+    &__icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-left: 0.25rem;
+        border: none;
+    }
+
+    .#{ $cl-page-closing } > &  {
+        display: none;
+    }
+
+    @include viewport(desktop) {
+        margin-top: 4.25rem;
+        justify-content: right;
+
+        &__item {
+            &:not(:first-child) {
+                border-left: 1px solid $c-text-l-subtle;
+            }
+
+            &--link:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

@@ -335,7 +335,7 @@ export class Boat {
                 .forEach(c => {
                     if (((this.p.x - c.isoX) ** 2) + ((this.p.y - c.isoY) ** 2) < Boat.COLLECT_DIST2) {
                         trackBoatCublet();
-                        this.GUI.timer += 0.025;
+                        this.GUI.timer += 0.01;
                         this.GUI.successFade = 1;
                         c.caught = true;
                     }
@@ -922,7 +922,7 @@ export class Boat {
         this.GUI.fade = -0.01;
         if (this.hasTouch) {
             this.dP.z = Boat.DP_JUMP_LG * 1.25;
-            this.dA.y = 0.07;
+            this.dA.z = 0.07;
         } else {
             this.dP.z = Boat.DP_JUMP_LG;
             this.dA.x += 0.6;

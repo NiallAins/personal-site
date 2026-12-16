@@ -13,7 +13,9 @@ import {
     EL_BODY,
     HEIGHT_FOOTER,
     COLOR_BG_DL,
-    HEIGHT_FOOTER_FADE
+    HEIGHT_FOOTER_FADE,
+    COLOR_TERRAIN_SEA,
+    COLOR_HSL_TERRAIN_SEA
 } from "../consts";
 import { Canvas } from "./Canvas";
 import { LabelLetter } from "./Label";
@@ -87,7 +89,8 @@ export function init() {
             distBase: T[0],
             dist: 0,
             noiseWidthBase: T[2],
-            noise: new Noise(1, T[3], T[4]),
+            noiseParams: [1, T[3], T[4]],
+            noise: new Noise(),
             color: (
                 T[5]
                     .map((l, li) => [l, TERRAIN_COLOR_LAND[li]])
@@ -140,6 +143,11 @@ export function resize(
             (HEIGHT_MAIN_SECTION * height * 0.5) +
             (viewportSm && ti >= BOAT_SECTION_SV ? HEIGHT_MAIN_SECTION_BOAT_VS * height : 0);
         
+        t.noise = new Noise(
+            t.noiseParams[0],
+            viewportSm ? Math.min(2, t.noiseParams[1]) : t.noiseParams[1],
+            t.noiseParams[2]
+        );
         t.noise.width = t.noiseWidthBase * (TERRAIN_WIDTH / WIDTH_PAGE_BG_MAX) * (viewportSm ? 2 : 1);
 
         // Positions cublets
@@ -373,8 +381,10 @@ export function render(can: Canvas, fades: number[], t: number, dT: number, isVi
                 0, EL_BODY.clientHeight - HEIGHT_FOOTER,
                 0, EL_BODY.clientHeight - HEIGHT_FOOTER + HEIGHT_FOOTER_FADE
             );
-            footerGrad.addColorStop(0, COLOR_BG_DL + '00');
-            footerGrad.addColorStop(1, COLOR_BG_DL);
+            const HSL = COLOR_HSL_TERRAIN_SEA.slice(0, 3);
+            HSL[2] *= 0.7;
+            footerGrad.addColorStop(0, `hsl(${ HSL.join(' ') } / 0)`);
+            footerGrad.addColorStop(1, `hsl(${ HSL.join(' ') } / 1)`);
         }
         C.fillStyle = footerGrad;
         C.fillRect(0, EL_BODY.clientHeight - HEIGHT_FOOTER, can.width, HEIGHT_FOOTER + 2);

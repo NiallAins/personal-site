@@ -41,7 +41,6 @@ $cv-bp-sm: '(max-width: 40rem)';
         &-button {
             @include body-title;
             @include button-underline;
-            background: $c-bg-dl;
             
             position: relative;
             z-index: $z-page-close + 1;

@@ -16,7 +16,7 @@
         
         @include viewport(mobile) {
             @include set-main-height($h-main-section-gap-vs, $h-main-section-boat-vs);
-            margin-bottom: 4rem;
+            padding-bottom: 4rem;
         }
 
         html:has(&.#{ $cl-page-closing }) {

@@ -96,6 +96,35 @@
             id="topics"
             class="topics page-width-container"
         ></main>
+
+        
+        <!--
+        ---- Footer
+        --->
+
+        <footer class="footer">
+            <a
+                class="footer__item footer__item--link"
+                href="https://nialldesign.dev"
+            >
+                nialldesign.dev
+            </a>
+            <a
+                class="footer__item footer__item--link"
+                href="mailto:{{ email }}"
+            >
+                {{ email }}
+            </a>
+            <span class="footer__item">
+                Niall Ainsworth Design & Development {{ year }}
+            </span>
+            <img
+                class="footer__icon"
+                aria-hidden="true"
+                src="icons/favicon-sm.svg"
+                alt="niall-design-dev icon"
+            />
+        </footer>
     </section>
 
 
@@ -317,30 +346,6 @@
             </button>
         </div>
     </section>
-
-    <footer class="footer">
-        <a
-            class="footer__item footer__item--link"
-            href="https://nialldesign.dev"
-        >
-            nialldesign.dev
-        </a>
-        <a
-            class="footer__item footer__item--link"
-            href="mailto:{{ email }}"
-        >
-            {{ email }}
-        </a>
-        <span class="footer__item">
-            Niall Ainsworth Design & Development {{ year }}
-        </span>
-        <img
-            class="footer__icon"
-            aria-hidden="true"
-            src="icons/favicon-sm.svg"
-            alt="niall-design-dev icon"
-        />
-    </footer>
 
     <script src="script.js"></script>
 
