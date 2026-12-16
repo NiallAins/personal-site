@@ -74,7 +74,7 @@ export function initPages() {
                                 openPage(ePages.Topic, ti, -1, false)
                             }
                         } }"
-                        aria-label="open project topic region"
+                        aria-label="Topic: ${ topic.title }. Open topic region"
                     >
                         ${ topic.title }
                     </button>
@@ -92,7 +92,7 @@ export function initPages() {
                                 prevTopicFocusEl = e.target as HTMLElement;
                                 openPage(ePages.Project, ti, pi, false);
                             } }"
-                            aria-label="open project region"
+                            aria-label="Project: ${ project.title }. Open project region"
                         >
                             <div></div>
                             <#div
@@ -154,9 +154,10 @@ export function resize(pageHeight: number, viewportSm: boolean) {
 
     BLOCK_LABELS.forEach(t => t.forEach(p => p.style.removeProperty(VAR_LABEL_SCALE)));
 
-    setLabelSizes(-1);
     if (currentOpenPage === ePages.Topic) {
         setLabelSizes(currentOpenTopic);
+    } else if (currentOpenPage === null) {
+        setLabelSizes(-1);
     }
 }
 
@@ -232,6 +233,13 @@ function openPage(page: ePages, topicIndex: number = -1, projectIndex: number = 
         break;
 
         case ePages.Experience:
+            currentOpenTopic = -1;
+            toggleGraphicsSectionOpen(true);
+            setLabelSizes(topicIndex);
+            transitionPage(page);
+            setUrl(ROUTES[page]!, isInitial);
+        break;
+
         case ePages.Contact:
             currentOpenTopic = -1;
             toggleGraphicsSectionOpen(true);

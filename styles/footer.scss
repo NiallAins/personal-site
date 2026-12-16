@@ -11,11 +11,11 @@
     align-items: center;
     justify-content: center;
     height: $h-footer-vl - $h-footer-fade - ($w-page-pad * 2);
-    margin-top: 9rem;
+    margin-top: 11rem;
     padding: ($w-page-pad + $h-footer-fade) $w-page-pad $w-page-pad;
     font-size: $f-size-bxs;
     line-height: 1rem;
-    opacity: 0.625;
+    opacity: 0.5;
 
     &__item {
         padding: 0 0.625rem;
@@ -41,8 +41,12 @@
                 border-left: 1px solid $c-text-l-subtle;
             }
 
-            &--link:hover {
-                text-decoration: underline;
+            &--link {
+                @include focus-outline;
+
+                &:hover {
+                    text-decoration: underline;
+                }
             }
         }
     }

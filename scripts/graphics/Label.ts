@@ -82,8 +82,6 @@ export class Label {
         };
 
         this.EL.oncontextmenu = e => e.pointerType === 'touch' ? e.preventDefault() : null;
-
-        this.EL.setAttribute('aria-label', this.EL.innerText);
         this.EL.innerText = this.EL.innerText.replace(/ /g, '');
 
         const LAST_LINE = this.EL.innerText
